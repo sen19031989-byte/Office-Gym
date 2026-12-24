@@ -272,6 +272,34 @@ dialog.vs:not([open]){display:none}dialog.vs::backdrop{background:#1b1220a8}
 @media(max-width:560px){dialog.vs{margin:auto 0 0;width:100vw;max-width:none;max-height:90vh;max-height:90svh;border-radius:28px 28px 0 0}}
 #vsE:empty,#vsN:empty,#shareM:empty{display:none}
 .sg:has(input:disabled){opacity:.45}
+/* reminders */
+.nhr{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}
+.nhr .btn svg,.nhn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nhS:empty,#nhM:empty,#nhC:empty{display:none}
+.vs h4{font-size:15px;margin:12px 0 8px}
+.nhl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.nhl label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;min-height:52px;padding:5px 12px;border-radius:16px;background:var(--bg);cursor:pointer}
+.nhl label:has(:checked){background:var(--okb)}
+.nhl b{display:block;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}.nhl small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
+.nhl input{width:24px;height:24px;border-radius:8px;border:3px solid var(--mute)}
+.nhl input:checked{border-color:var(--ok);background:var(--ok);box-shadow:inset 0 0 0 4px var(--okb)}
+.nhl input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.nhb{display:grid;gap:10px;margin-top:12px}.nhb a.btn{text-decoration:none;text-align:center;padding:8px 16px}
+.nhx p{font-size:15.5px;line-height:1.5}.nhx p+p{margin-top:8px}
+.nhx details{margin-top:10px}.nhx summary{cursor:pointer;font-weight:700;color:var(--ok);min-height:44px;display:flex;align-items:center}
+.nhx summary:focus-visible{outline:3px solid var(--ok);outline-offset:2px;border-radius:6px}
+.nhg{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.nhg a{display:grid;place-items:center;min-height:48px;padding:0 10px;border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+.nhg a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.nhx+.nhx{border-top:1px solid var(--line);padding-top:18px}
+.nhn{position:fixed;z-index:9;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(74px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--ye);color:#2a2338;border-radius:22px;padding:14px 16px;box-shadow:0 10px 34px #1b122055;display:grid;gap:12px}
+.nhn[hidden]{display:none}
+.nhn .h{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center}.nhn .h svg{width:30px;height:30px}
+.nhn b{display:block;font-size:19px;line-height:1.25;font-weight:800}
+.nhn .b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.nhn .btn{min-height:52px;background:#fff;color:#2a2338}.nhn .btn.g{background:#2a2338;color:#fff}
+body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.nhn{bottom:24px}}
 </style></head>
 <body>
 <main class="wrap">
@@ -296,7 +324,9 @@ dialog.vs:not([open]){display:none}dialog.vs::backdrop{background:#1b1220a8}
  </div>
  <div class="sec"><h2>Cả ngày</h2>
   <p class="mute">Chạm vào một ô để xem các động tác và tích vào động tác đã làm. Hai bài chính là 9:50 và 14:50, các lần khác chỉ 2 phút.</p>
-  <div class="day" id="day" role="group" aria-label="Các lần tập trong ngày"></div>
+<div class="nhr"><button type="button" class="btn" id="nhB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>Nhắc giờ tập</button><span class="mute" id="nhS"></span></div>
+  
+<div class="day" id="day" role="group" aria-label="Các lần tập trong ngày"></div>
   <div class="card pan" id="ck"></div>
   <div class="card" id="shareC" style="margin-top:16px;background:var(--okb)"><h3>Rủ mọi người cùng tập</h3><div class="rowb" style="margin-top:12px"><button type="button" class="btn ok" id="shareB">Gửi đường dẫn</button><span class="done-msg" id="shareM" aria-live="polite"></span></div><p class="mute" id="homeT" style="margin-top:10px" hidden></p></div>
   
@@ -377,6 +407,26 @@ dialog.vs:not([open]){display:none}dialog.vs::backdrop{background:#1b1220a8}
 </section>
 <footer><p class="mute" style="margin-top:28px;padding-bottom:16px;text-align:center">Tác giả: Nguyễn Lương Hà</p></footer>
 </main>
+<dialog class="vs" id="nh" aria-labelledby="nhH"><form method="dialog">
+ <div><h2 id="nhH">Nhắc giờ tập</h2><p class="mute">Chọn giờ muốn được nhắc, rồi chọn một hoặc cả hai cách ở dưới.</p>
+  <h4>Giờ tập, thứ Hai đến thứ Sáu</h4><div class="nhl" id="nhA" role="group" aria-label="Giờ tập, thứ Hai đến thứ Sáu"></div>
+  <h4>Giờ đi bộ</h4><div class="nhl" id="nhD" role="group" aria-label="Giờ đi bộ"></div></div>
+ <div class="nhx"><h3>Cách 1: qua lịch của máy</h3>
+  <p>Đóng trang vẫn báo. Đây là cách chắc nhất, nhất là trên iPhone.</p>
+  <div class="vn" id="nhZ" style="margin-top:12px" hidden><p id="nhZt"></p><button type="button" class="btn" id="nhL" style="margin-top:10px">Chép đường dẫn</button></div>
+  <div class="nhb"><a class="btn main" id="nhF"></a><a class="btn main" id="nhW"></a></div>
+  <p class="mute" id="nhC" role="status"></p>
+  <p class="mute" id="nhP" style="margin-top:10px"></p>
+  <details id="nhG"><summary>Thêm bằng Google Lịch</summary><p class="mute">Thêm từng giờ một: bấm một giờ, bấm Lưu, rồi quay lại bấm giờ tiếp theo. Google Lịch thường báo sớm hơn vài phút theo cài đặt của anh/chị; muốn báo đúng giờ thì sửa phần Thông báo trước khi lưu.</p><div class="nhg" id="nhGl"></div></details>
+  <details><summary>Đổi giờ hoặc bỏ nhắc trong lịch</summary><p class="mute">Bỏ nhắc: mở ứng dụng lịch, chạm vào một lần “Gym Công Sở”, chọn Xóa, rồi chọn xóa tất cả các lần sau. Làm vậy với từng giờ muốn bỏ.</p><p class="mute">Thêm lại tệp lịch thì đa số ứng dụng cập nhật lần cũ chứ không nhân đôi. Riêng Google Lịch thêm từng giờ thì bấm hai lần sẽ thành hai.</p></details></div>
+ <div class="nhx"><h3>Cách 2: ngay trong trang</h3>
+  <label class="sw"><input type="checkbox" id="nhO">Kêu và hiện lời nhắc khi đến giờ</label>
+  <p>Chỉ nhắc được khi trang này đang mở. Trên iPhone, khóa máy hoặc chuyển sang ứng dụng khác là không nhắc nữa, nên anh/chị dùng cách 1.</p>
+  <p class="vn" id="nhM" role="status" style="margin-top:12px"></p></div>
+ <p class="mute">Lựa chọn chỉ lưu trên máy này. Đến giờ, trang chỉ nhắc, không tự bấm giờ tập.</p>
+ <div class="va" style="grid-template-columns:minmax(0,1fr)"><button type="submit" class="btn" id="nhX">Đóng</button></div>
+</form></dialog>
+<div class="nhn" id="nhT" role="alert" hidden></div>
 <dialog class="vs" id="vs" aria-labelledby="vsH"><form method="dialog">
  <div><h2 id="vsH">Giọng đọc</h2><p class="mute" id="vsN"></p></div>
  <div class="vl" id="vsL" role="radiogroup" aria-label="Giọng tiếng Việt trên máy này"></div>
@@ -1139,6 +1189,93 @@ $('shareB').onclick=async()=>{
  try{await navigator.clipboard.writeText(LINK);$('shareM').textContent='Đã chép đường dẫn, anh/chị dán vào Zalo nhé.'}catch(e){$('shareM').textContent=LINK}
 };
 if(PHONE&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){$('homeT').hidden=false;$('homeT').textContent=IOS?'Muốn mở nhanh như ứng dụng: trong Safari, bấm nút Chia sẻ rồi chọn Thêm vào MH chính.':'Muốn mở nhanh như ứng dụng: trong Chrome, mở menu ba chấm rồi chọn Thêm vào màn hình chính.'}
+/* ---------- reminders: calendar files made beforehand in lich/, and a notice while the page is open ---------- */
+const SITE='https://sen19031989-byte.github.io/Office-Gym/',NK='gym-nhac',NF='gym-nhac-ok',GRACE=10;
+/* wk: Monday to Friday; the morning walk is every day */
+const NH=SL.map(s=>{const n=s.rid?s.n:s.items[0].l,h=Math.floor(s.min/60),m=String(s.min%60).padStart(2,'0');return {id:String(h).padStart(2,'0')+m,hm:h+':'+m,min:s.min,n,dur:+(n.match(/(\d+) phút/)||[0,5])[1],wk:s.min!=360,rid:s.rid||'',sl:s}});
+const NT=NH.filter(x=>x.rid),NW=NH.filter(x=>!x.rid);
+const NS={on:false,s:NT.map(x=>x.id)};
+try{const o=JSON.parse(localStorage.getItem(NK)||'{}');NS.on=o.on===true;if(Array.isArray(o.s))NS.s=NH.map(x=>x.id).filter(i=>o.s.includes(i))}catch(e){}
+const saveN=()=>{try{localStorage.setItem(NK,JSON.stringify(NS))}catch(e){}};
+const has=x=>NS.s.includes(x.id);
+/* slots already announced today; kept on the device so a second tab or a reload stays quiet */
+let okM={d:'',f:[]};
+function okGet(){const d=today();try{const o=JSON.parse(localStorage.getItem(NF)||'null');if(o&&o.d==d&&Array.isArray(o.f))okM={d,f:[...new Set((okM.d==d?okM.f:[]).concat(o.f))]}}catch(e){}if(okM.d!=d)okM={d,f:[]};return okM.f}
+function okAdd(ids){okM={d:today(),f:[...new Set(okGet().concat(ids))]};try{localStorage.setItem(NF,JSON.stringify(okM))}catch(e){}}
+const WV=/Zalo|FBAN|FBAV|Instagram|; wv\)/i.test(AG),AND=/Android/.test(AG);
+const bits=a=>a.map(x=>has(x)?1:0).join('');
+function gLink(x){
+ const d=new Date();if(d.getHours()*60+d.getMinutes()>=x.min)d.setDate(d.getDate()+1);while(x.wk&&(d.getDay()==0||d.getDay()==6))d.setDate(d.getDate()+1);
+ const t=m=>ymd(d).replace(/-/g,'')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00';
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Gym Công Sở: '+x.n,dates:t(x.min)+'/'+t(x.min+x.dur),ctz:'Asia/Ho_Chi_Minh',recur:'RRULE:'+(x.wk?'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR':'FREQ=DAILY'),details:'Mở trang tập: '+SITE,trp:'false'});
+}
+function drawN(){
+ const row=(x,sub)=>'<label><input type="checkbox" data-n="'+x.id+'"'+(has(x)?' checked':'')+'><span><b>'+x.hm+'</b><small>'+sub+'</small></span></label>';
+ if(!$('nhA').children.length){$('nhA').innerHTML=NT.map(x=>row(x,x.n.replace(/ \d+ phút$/,''))).join('');$('nhD').innerHTML=NW.map(x=>row(x,x.wk?'Ngày làm việc':'Mỗi ngày')).join('')}
+ const link=(a,l,f,t)=>{const b=bits(l),n=b.split('1').length-1;a.hidden=!n;a.style.display=n?'':'none';if(!n){a.removeAttribute('href');return}a.href='lich/'+f+'-'+b+'.ics';a.textContent=(AND?'Tải tệp lịch: ':'Thêm vào lịch: ')+n+' '+t;if(!IOS)a.setAttribute('download','gym-cong-so-'+f+'.ics')};
+ link($('nhF'),NT,'gio-tap','giờ tập');link($('nhW'),NW,'di-bo','giờ đi bộ');
+ $('nhC').textContent=NS.s.length?'':'Anh/chị chọn ít nhất một giờ ở trên nhé.';$('nhG').hidden=$('nhP').hidden=!NS.s.length;
+ $('nhGl').innerHTML=NH.filter(has).map(x=>'<a target="_blank" rel="noopener" href="'+gLink(x).replace(/&/g,'&amp;')+'">'+x.hm+'</a>').join('');
+ $('nhO').checked=NS.on;$('nhS').textContent=NS.on&&NS.s.length?'Đang nhắc trong trang, '+NS.s.length+' giờ':'';
+}
+$('nhP').textContent=IOS?'Lịch hiện ra thì bấm Thêm tất cả, rồi Xong. Nếu không hiện, anh/chị mở trang này bằng Safari rồi bấm lại.':AND?'Trên Android, dễ nhất là thêm bằng Google Lịch ở ngay dưới. Tệp lịch dùng cho máy có ứng dụng lịch mở được tệp này.':MAC?'Mở tệp vừa tải về, chọn lịch muốn thêm rồi bấm OK.':'Mở tệp vừa tải về bằng ứng dụng lịch, ví dụ Outlook, rồi xác nhận thêm. Không có thì dùng Google Lịch ở ngay dưới.';
+if(AND){$('nhG').open=true;$('nhF').classList.remove('main');$('nhW').classList.remove('main')}
+if(WV){$('nhZ').hidden=false;$('nhZt').textContent='Trang đang mở bên trong '+(/Zalo/i.test(AG)?'Zalo':'ứng dụng khác')+' nên có thể không thêm được vào lịch. Anh/chị bấm nút ba chấm ở góc trên, chọn mở bằng trình duyệt'+(IOS?' (Safari)':'')+', rồi bấm lại ở đó. Không thấy thì chép đường dẫn này và dán vào '+(IOS?'Safari':'Chrome')+'.'}
+$('nhL').onclick=async()=>{try{await navigator.clipboard.writeText(LINK);$('nhL').textContent='Đã chép'}catch(e){$('nhL').textContent=LINK}};
+$('nhB').onclick=()=>{drawN();$('nhM').textContent='';const d=$('nh');if(d.showModal)d.showModal();else d.setAttribute('open','')};
+$('nhX').onclick=e=>{if(!$('nh').showModal){e.preventDefault();$('nh').removeAttribute('open')}};
+$('nh').addEventListener('click',e=>{if(e.target==$('nh')&&$('nh').close)$('nh').close()});
+/* a slot chosen after its time has passed waits for the next day */
+const past=()=>NH.filter(x=>x.min<=nowMin()).map(x=>x.id);
+$('nh').addEventListener('change',e=>{const i=e.target.dataset.n;if(!i)return;const was=NS.s;NS.s=NH.map(x=>x.id).filter(k=>k==i?e.target.checked:was.includes(k));if(e.target.checked&&past().includes(i))okAdd([i]);saveN();drawN()});
+
+/* sound: three soft notes, whatever the player's own beep switch says */
+function nhSound(){audio();if(!ac)return;try{[0,.28,.56].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+.05+t;o.frequency.value=[659,784,988][i];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.25,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.5);o.start(a);o.stop(a+.55)})}catch(e){}}
+const NO=window.Notification;let nReg=null;
+const regN=()=>{try{NO&&navigator.serviceWorker&&navigator.serviceWorker.register('nhac-sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{nReg=r}).catch(()=>{})}catch(e){}};
+function sysN(x){
+ if(!NO||NO.permission!='granted'||(!document.hidden&&document.hasFocus()))return;
+ const t='Đến giờ tập '+x.hm,o={body:x.n+'. Chạm để mở Gym Công Sở.',icon:'icon-192.png',tag:'gym-nhac-'+x.id,lang:'vi'};
+ const old=()=>{try{const n=new NO(t,o);n.onclick=()=>{window.focus();n.close()}}catch(e){}};
+ if(nReg&&nReg.showNotification)nReg.showNotification(t,o).catch(old);else old();
+}
+const tit=document.title;let nCur=null;
+function nhHide(){nCur=null;$('nhT').hidden=true;$('nhT').innerHTML='';document.title=tit}
+function nhShow(x){
+ nCur=x;const b=$('nhT'),dl=document.querySelector('dialog[open]');(dl||document.body).append(b);
+ b.innerHTML='<div class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5M10 19.5a2.2 2.2 0 0 0 4 0"/></svg><div><b>Đến giờ '+(x.rid?'tập ':'đi bộ ')+x.hm+' rồi</b>'+x.n+'</div></div><div class="b"><button type="button" class="btn g" id="nhGo">'+(x.rid?'Bắt đầu':'Xem')+'</button><button type="button" class="btn" id="nhLt">Để sau</button></div>';
+ b.hidden=false;document.title='Đến giờ '+x.hm+' · '+tit;
+ const shut=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close?d.close():d.removeAttribute('open'));nhHide()};
+ $('nhGo').onclick=()=>{shut();sel=x.sl;renderCk();if(x.rid)playR(x.rid);else{location.hash='hom-nay';setTimeout(()=>$('ck').scrollIntoView({block:'center'}),60)}};
+ $('nhLt').onclick=nhHide;
+}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('nhT')))document.body.append($('nhT'))}));
+/* checked often and by the clock on the wall, so a slowed background tab is late by a minute at most and never counts twice */
+function nhCheck(){
+ if(nCur&&(st.run||!NS.on||nowMin()<nCur.min))nhHide();
+ if(!NS.on)return;
+ const n=nowMin(),wd=new Date().getDay(),f=okGet();
+ const due=NH.filter(x=>has(x)&&(!x.wk||(wd>0&&wd<6))&&n>=x.min&&n-x.min<GRACE&&!f.includes(x.id));if(!due.length)return;
+ const x=due[due.length-1],same=x.rid&&R[st.r].id==x.rid;
+ if((same&&(st.run||st.fin))||x.sl.items.every(it=>ticks[it.k])){okAdd([x.id]);return}
+ if(st.run)return; /* another routine is going: say it when that one ends */
+ const fire=()=>{if(okGet().includes(x.id)||st.run)return;okAdd(due.map(y=>y.id));nhShow(x);nhSound();sysN(x)};
+ try{if(navigator.locks){navigator.locks.request('gym-nhac',fire).catch(()=>{});return}}catch(e){}
+ fire();
+}
+$('nhO').onchange=async()=>{
+ NS.on=$('nhO').checked;if(NS.on)okAdd(past());saveN();drawN();
+ if(!NS.on){nhHide();$('nhM').textContent='Đã tắt nhắc trong trang.';return}
+ nhSound();$('nhM').textContent='Đã bật. Anh/chị vừa nghe tiếng nhắc thử; không nghe thấy thì tăng âm lượng nhé.';
+ let p='';if(NO){try{p=NO.permission=='default'?(await NO.requestPermission())||NO.permission:NO.permission}catch(e){p=NO.permission}}
+ if(!NS.on)return;if(p=='granted')regN();
+ $('nhM').textContent+=p=='granted'?' Khi anh/chị đang ở cửa sổ khác, máy sẽ hiện thêm thông báo.':p=='denied'?' Trình duyệt đang chặn thông báo của máy, nên lời nhắc chỉ hiện trong trang.':' Trình duyệt này không có thông báo của máy, nên lời nhắc chỉ hiện trong trang.';
+};
+/* after a reload, browsers allow sound only once the page has been touched */
+if(NS.on){if(NO&&NO.permission=='granted')regN();document.addEventListener('pointerdown',()=>audio(),{once:true});document.addEventListener('keydown',()=>audio(),{once:true})}
+setInterval(nhCheck,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nhCheck()});window.addEventListener('focus',nhCheck);window.addEventListener('pageshow',nhCheck);
+window.addEventListener('storage',e=>{if(e.key==NK){try{const o=JSON.parse(e.newValue||'{}');NS.on=o.on===true;if(Array.isArray(o.s))NS.s=NH.map(x=>x.id).filter(i=>o.s.includes(i));$('nhA').innerHTML='';drawN()}catch(x){}}});
+drawN();setTimeout(nhCheck,1200);
 
 /* ---------- tabs ---------- */
 const TABS=['hom-nay','tap-luyen','an-uong','tong-quan'];
