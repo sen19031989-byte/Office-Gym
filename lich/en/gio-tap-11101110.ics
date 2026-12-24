@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Gym Cong So//Nhac gio tap//VI
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Gym Công Sở
+X-WR-CALNAME:Office Gym
 X-WR-TIMEZONE:Asia/Ho_Chi_Minh
 BEGIN:VTIMEZONE
 TZID:Asia/Ho_Chi_Minh
@@ -21,7 +21,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T075000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T075200
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Easy walk\, 2 minutes
+SUMMARY:Office Gym: Easy walk\, 2 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -29,7 +29,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Easy walk\, 2 minutes
+DESCRIPTION:Office Gym: Easy walk\, 2 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -40,7 +40,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T085000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T085200
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Stand up\, 2 minutes
+SUMMARY:Office Gym: Stand up\, 2 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -48,7 +48,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Stand up\, 2 minutes
+DESCRIPTION:Office Gym: Stand up\, 2 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -59,7 +59,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T095000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T095500
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Full workout\, 5 minutes
+SUMMARY:Office Gym: Full workout\, 5 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -67,7 +67,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Full workout\, 5 minutes
+DESCRIPTION:Office Gym: Full workout\, 5 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -78,7 +78,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T135000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T135200
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Easy walk\, 2 minutes
+SUMMARY:Office Gym: Easy walk\, 2 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -86,7 +86,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Easy walk\, 2 minutes
+DESCRIPTION:Office Gym: Easy walk\, 2 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -97,7 +97,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T145000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T145500
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Full workout\, 5 minutes
+SUMMARY:Office Gym: Full workout\, 5 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -105,7 +105,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Full workout\, 5 minutes
+DESCRIPTION:Office Gym: Full workout\, 5 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -116,7 +116,7 @@ SEQUENCE:0
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T155000
 DTEND;TZID=Asia/Ho_Chi_Minh:20261224T155200
 RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
-SUMMARY:Gym Công Sở: Stand up\, 2 minutes
+SUMMARY:Office Gym: Stand up\, 2 minutes
 DESCRIPTION:Open the page and tap Start: https://sen19031989-byte.github.io
  /Office-Gym/
 URL:https://sen19031989-byte.github.io/Office-Gym/
@@ -124,7 +124,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gym Công Sở: Stand up\, 2 minutes
+DESCRIPTION:Office Gym: Stand up\, 2 minutes
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
