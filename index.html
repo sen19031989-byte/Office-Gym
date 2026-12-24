@@ -301,16 +301,22 @@ dialog.vs:not([open]){display:none}dialog.vs::backdrop{background:#1b1220a8}
 body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.nhn{bottom:24px}}
 /* music */
-.mub{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ok);color:var(--okt);box-shadow:0 3px 12px #1b122033}
-.mub svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.mub .no{display:none}.mub[aria-pressed=false]{background:var(--card2);color:var(--mute)}.mub[aria-pressed=false] .no{display:inline}
+.mub{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));height:48px;padding:0 16px 0 12px;border:2px solid var(--ink);border-radius:24px;display:flex;gap:7px;align-items:center;cursor:pointer;font-size:15.5px;font-weight:800;white-space:nowrap;background:var(--card);color:var(--ink);box-shadow:0 3px 12px #1b122040}
+.mub svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mub[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--okt)}.mub[aria-pressed=true] .no{display:none}
 .mub:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-section[data-tab]>h1,section[data-tab]>h1+p{padding-right:62px}
+section[data-tab]>h1,section[data-tab]>h1+p{padding-right:132px}
+@media(max-width:359px){section[data-tab]>h1{font-size:26px;line-height:1.35}}
+.ask{width:min(420px,calc(100vw - 32px))}.ask h2{font-size:25px}.ask p{line-height:1.5}
+.askb{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.askb .btn{min-height:56px;padding:0 10px}
+@media(max-width:559px){dialog.vs.ask{margin:auto;width:min(420px,calc(100vw - 32px));border-radius:28px}}
+@media(max-width:359px){.askb{grid-template-columns:minmax(0,1fr)}}
 #mu .vol{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:14px;align-items:center}
 #mu input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ok);cursor:pointer}
 #mu output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 #muM:empty{display:none}
-@media(min-width:900px){.mub{top:7px;right:max(24px,calc(50vw - 574px))}nav.tabs{padding-right:calc(max(24px,50vw - 574px) + 64px)}section[data-tab]>h1,section[data-tab]>h1+p{padding-right:0}}
+@media(min-width:900px){.mub{top:8px;right:max(24px,calc(50vw - 574px))}nav.tabs{padding-right:calc(max(24px,50vw - 574px) + 146px)}section[data-tab]>h1,section[data-tab]>h1+p{padding-right:0}}
+@media(min-width:900px) and (max-width:1139px){nav.tabs strong{display:none}nav.tabs a{white-space:nowrap}}
 </style></head>
 <body>
 <main class="wrap">
@@ -439,9 +445,15 @@ section[data-tab]>h1,section[data-tab]>h1+p{padding-right:62px}
  <div class="va" style="grid-template-columns:minmax(0,1fr)"><button type="submit" class="btn" id="nhX">Đóng</button></div>
 </form></dialog>
 <div class="nhn" id="nhT" role="alert" hidden></div>
-<button type="button" class="mub" id="mB" aria-pressed="true" aria-label="Tắt nhạc" title="Tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="no" d="M4 3l17 18"/></svg></button>
+<noscript><style>.mub{display:none}</style></noscript>
+<button type="button" class="mub" id="mB" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="no" d="M4 3l17 18"/></svg><span id="mBt">Nhạc: tắt</span></button>
+<dialog class="vs ask" id="ma" aria-labelledby="maH" aria-describedby="maP"><form method="dialog">
+ <h2 id="maH">Bật nhạc nền nhé?</h2>
+ <p id="maP">Nhạc nhẹ khi xem trang, có nhịp khi tập. Lúc nào cần bật hay tắt, anh/chị bấm nút <b>Nhạc</b> ở góc trên bên phải.</p>
+ <div class="askb"><button type="button" class="btn main" id="maY">Bật nhạc</button><button type="button" class="btn" id="maN">Không, cảm ơn</button></div>
+</form></dialog>
 <dialog class="vs" id="mu" aria-labelledby="muH"><form method="dialog">
- <div><h2 id="muH">Nhạc</h2><p class="mute">Nhạc nền nhẹ khi mở trang, nhạc có nhịp khi tập, nhạc chậm khi giãn cơ. Nhạc tự nhỏ lại mỗi khi giọng hướng dẫn nói.</p>
+ <div><h2 id="muH">Nhạc</h2><p class="mute">Nhạc nền nhẹ khi mở trang, nhạc có nhịp khi tập, nhạc chậm khi giãn cơ. Nhạc tự nhỏ lại mỗi khi giọng hướng dẫn nói. Mỗi lần mở trang, nhạc tắt sẵn và trang sẽ hỏi lại.</p>
   <label class="sw" style="margin-top:8px"><input type="checkbox" id="muO">Bật nhạc</label></div>
  <div><h3><label for="muV">Độ to của nhạc</label></h3><div class="vol"><input type="range" id="muV" min="5" max="100" step="5"><output id="muN" for="muV"></output></div></div>
  <div><h3>Nhạc để tập</h3><div class="vl" id="muL" role="radiogroup" aria-label="Nhạc để tập"></div></div>
@@ -1299,12 +1311,13 @@ setInterval(nhCheck,5000);document.addEventListener('visibilitychange',()=>{if(!
 window.addEventListener('storage',e=>{if(e.key==NK){try{const o=JSON.parse(e.newValue||'{}');NS.on=o.on===true;if(Array.isArray(o.s))NS.s=NH.map(x=>x.id).filter(i=>o.s.includes(i));$('nhA').innerHTML='';drawN()}catch(x){}}});
 drawN();setTimeout(nhCheck,1200);
 /* ---------- music: five loops written for this page, fetched only when needed and mixed under the voice ---------- */
-const MK='gym-am',MU={on:true,v:60,t:'tap-1'},MLEN={"tap-3": 60.0, "vao": 53.333333, "gian": 60.952381, "tap-2": 64.0, "tap-1": 68.571429},MLEV={vao:.8,gian:.95};
+/* always off when the page opens; nothing is fetched or played before the visitor says yes */
+const MK='gym-am',MU={on:false,v:60,t:'tap-1'},MLEN={"tap-3": 60.0, "vao": 53.333333, "gian": 60.952381, "tap-2": 64.0, "tap-1": 68.571429},MLEV={vao:.8,gian:.95};
 const TUNES=[['tap-1','Tươi sáng','Đàn guitar và mộc cầm, nhịp vừa'],['tap-2','Rộn ràng','Điện tử, nhịp đều, dễ bước theo'],['tap-3','Thư thả','Êm hơn, chậm hơn một chút']];
 const MHEAD={'tap-1':8.57,'tap-2':8,'tap-3':10}; /* where the melody comes in, for trying a tune out */
 const SLOW=['roll','neck','chest','back','hip','bal','eye','breath'];
-try{const o=JSON.parse(localStorage.getItem(MK)||'{}');if(typeof o.on=='boolean')MU.on=o.on;if(o.v>=5&&o.v<=100)MU.v=+o.v;if(TUNES.some(x=>x[0]==o.t))MU.t=o.t}catch(e){}
-const saveMu=()=>{try{localStorage.setItem(MK,JSON.stringify(MU))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(MK)||'{}');if(o.v>=5&&o.v<=100)MU.v=+o.v;if(TUNES.some(x=>x[0]==o.t))MU.t=o.t}catch(e){}
+const saveMu=()=>{try{localStorage.setItem(MK,JSON.stringify({v:MU.v,t:MU.t}))}catch(e){}};
 let mOut=null,mDuck=null,deck=null,mWant,mBad=0,mTry=0,dTok=0,dTm=null,dOn=false;const mPos={},mBuf={};
 const mVol=()=>Math.pow(MU.v/100,1.6)*.95;
 const glide=(p,v,s)=>{const t=ac.currentTime,c=p.value;p.cancelScheduledValues(t);p.setValueAtTime(c,t);p.linearRampToValueAtTime(v,t+s)};
@@ -1357,7 +1370,7 @@ function musDuck(u,t){
 function musDown(){dOn=true;if(mDuck)glide(mDuck.gain,.2,.12)}
 function musUp(){dTok++;clearTimeout(dTm);if(!dOn)return;dOn=false;if(mDuck)glide(mDuck.gain,1,.8)}
 function drawMu(){
- const b=$('mB'),l=MU.on?'Tắt nhạc':'Bật nhạc';b.setAttribute('aria-pressed',MU.on);b.setAttribute('aria-label',l);b.title=l;$('muO').checked=MU.on;$('muV').value=MU.v;$('muN').textContent=MU.v+'%';
+ const b=$('mB');b.setAttribute('aria-pressed',MU.on);b.title=MU.on?'Bấm để tắt nhạc':'Bấm để bật nhạc';$('mBt').textContent=MU.on?'Nhạc: bật':'Nhạc: tắt';$('muO').checked=MU.on;$('muV').value=MU.v;$('muN').textContent=MU.v+'%';
  document.querySelectorAll('input[name=mt]').forEach(e=>{e.checked=e.value==MU.t});
 }
 function mSet(on){MU.on=on;saveMu();mBad=0;if(!on)mTry=0;drawMu();if(on){mInit();mWake()}mSync();$('muM').textContent=''}
@@ -1375,6 +1388,23 @@ const mTouch=e=>{if(!MU.on||(e.target&&e.target.closest&&e.target.closest('#mB')
 for(const k of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(k,mTouch,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{mSync();if(!document.hidden&&MU.on&&deck)mWake()});window.addEventListener('hashchange',mSync);
 setInterval(mSync,300);drawMu();
+/* the question on every opening: yes also counts as the touch that browsers want before any sound; Esc, a tap outside or no leaves the music off */
+const askD=$('ma'),askShut=()=>{if(askD.close&&askD.open)askD.close();else askD.removeAttribute('open')};
+$('maY').onclick=()=>{askShut();mSet(true)};$('maN').onclick=askShut;
+askD.addEventListener('click',e=>{if(e.target==askD)askShut()});
+function ask(){if(MU.on||st.run||document.querySelector('dialog[open]'))return;if(askD.showModal)askD.showModal();else askD.setAttribute('open','');$('maY').focus()}
+/* browsers may keep an old copy of the page for some minutes: compare with the version on the server and load the new one once */
+const VER='59950e558b',vq=new URLSearchParams(location.search).get('v');
+async function fresh(){
+ if(!/^http/.test(location.protocol)||!window.AbortController)return false;
+ const c=new AbortController(),k=setTimeout(()=>c.abort(),1500);
+ try{const r=await fetch('ban.txt?'+Date.now(),{cache:'no-store',signal:c.signal}),v=r.ok?(await r.text()).trim():'';
+  if(/^[0-9a-f]{10}$/.test(v)&&v!=VER&&v!=vq&&!st.run&&!MU.on&&!document.querySelector('dialog[open]')){location.replace(location.pathname+'?v='+v+location.hash);return true}
+  if(vq&&v==VER)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}finally{clearTimeout(k)}
+ return false;
+}
+fresh().then(x=>{if(!x)ask()});
+let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)seen=Date.now();else if(Date.now()-seen>36e5)fresh()});
 
 /* ---------- tabs ---------- */
 const TABS=['hom-nay','tap-luyen','an-uong','tong-quan'];
