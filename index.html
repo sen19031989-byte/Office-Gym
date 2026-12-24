@@ -300,6 +300,17 @@ dialog.vs:not([open]){display:none}dialog.vs::backdrop{background:#1b1220a8}
 .nhn .btn{min-height:52px;background:#fff;color:#2a2338}.nhn .btn.g{background:#2a2338;color:#fff}
 body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.nhn{bottom:24px}}
+/* music */
+.mub{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ok);color:var(--okt);box-shadow:0 3px 12px #1b122033}
+.mub svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mub .no{display:none}.mub[aria-pressed=false]{background:var(--card2);color:var(--mute)}.mub[aria-pressed=false] .no{display:inline}
+.mub:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section[data-tab]>h1,section[data-tab]>h1+p{padding-right:62px}
+#mu .vol{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:14px;align-items:center}
+#mu input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ok);cursor:pointer}
+#mu output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#muM:empty{display:none}
+@media(min-width:900px){.mub{top:7px;right:max(24px,calc(50vw - 574px))}nav.tabs{padding-right:calc(max(24px,50vw - 574px) + 64px)}section[data-tab]>h1,section[data-tab]>h1+p{padding-right:0}}
 </style></head>
 <body>
 <main class="wrap">
@@ -314,6 +325,7 @@ body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
    <button class="btn main xl" id="nowGo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Bắt đầu</button>
    <p class="mute">Bấm là mở luôn hình hướng dẫn, có giọng thuyết minh từng động tác.</p>
    <button type="button" style="justify-self:start;align-self:flex-start" class="lnk voB">Chọn giọng đọc</button>
+   <button type="button" style="justify-self:start;align-self:flex-start;margin-top:-10px" class="lnk muB">Chọn nhạc</button>
    <p id="voWarn" role="status" style="background:var(--ye);color:#2a2338;font-weight:700;border-radius:16px;padding:12px 16px" hidden></p>
    <div class="strip" id="nowS"></div>
   </div>
@@ -351,7 +363,7 @@ body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
   <div class="full">
    <b id="pNext"></b>
    <div class="strip" id="pStrip" style="margin-top:8px"></div>
-   <div class="opts" style="margin-top:8px"><label class="sw"><input type="checkbox" id="vo" checked>Giọng thuyết minh</label><label class="sw"><input type="checkbox" id="snd" checked>Tiếng bíp</label><button type="button" class="lnk voB">Chọn giọng đọc</button><button class="lnk" id="pInfo">Xem cách làm chi tiết</button></div>
+   <div class="opts" style="margin-top:8px"><label class="sw"><input type="checkbox" id="vo" checked>Giọng thuyết minh</label><label class="sw"><input type="checkbox" id="snd" checked>Tiếng bíp</label><button type="button" class="lnk voB">Chọn giọng đọc</button><button type="button" class="lnk muB">Chọn nhạc</button><button class="lnk" id="pInfo">Xem cách làm chi tiết</button></div>
    <p class="mute" id="voNote" aria-live="polite"></p>
    <p class="mute" style="margin-top:4px">Thấy đau, chóng mặt hoặc khó thở thì dừng ngay. Dùng ghế và bàn chắc, không có bánh xe.</p>
   </div>
@@ -427,6 +439,16 @@ body.run .nhn{bottom:calc(16px + env(safe-area-inset-bottom))}
  <div class="va" style="grid-template-columns:minmax(0,1fr)"><button type="submit" class="btn" id="nhX">Đóng</button></div>
 </form></dialog>
 <div class="nhn" id="nhT" role="alert" hidden></div>
+<button type="button" class="mub" id="mB" aria-pressed="true" aria-label="Tắt nhạc" title="Tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="no" d="M4 3l17 18"/></svg></button>
+<dialog class="vs" id="mu" aria-labelledby="muH"><form method="dialog">
+ <div><h2 id="muH">Nhạc</h2><p class="mute">Nhạc nền nhẹ khi mở trang, nhạc có nhịp khi tập, nhạc chậm khi giãn cơ. Nhạc tự nhỏ lại mỗi khi giọng hướng dẫn nói.</p>
+  <label class="sw" style="margin-top:8px"><input type="checkbox" id="muO">Bật nhạc</label></div>
+ <div><h3><label for="muV">Độ to của nhạc</label></h3><div class="vol"><input type="range" id="muV" min="5" max="100" step="5"><output id="muN" for="muV"></output></div></div>
+ <div><h3>Nhạc để tập</h3><div class="vl" id="muL" role="radiogroup" aria-label="Nhạc để tập"></div></div>
+ <p class="mute" id="muM" role="status"></p>
+ <p class="mute" id="muI"></p>
+ <div class="va" style="grid-template-columns:minmax(0,1fr)"><button type="submit" class="btn main" id="muX">Xong</button></div>
+</form></dialog>
 <dialog class="vs" id="vs" aria-labelledby="vsH"><form method="dialog">
  <div><h2 id="vsH">Giọng đọc</h2><p class="mute" id="vsN"></p></div>
  <div class="vl" id="vsL" role="radiogroup" aria-label="Giọng tiếng Việt trên máy này"></div>
@@ -900,7 +922,7 @@ function docSo(t){
   .replace(new RegExp('(?:'+N+')(?:\\s*[-–—]\\s*(?:'+N+'))+','g'),c=>{const a=c.split(/\s*[-–—]\s*/);return a.length==2&&gt(a[0])<gt(a[1])?doc(a[0])+' đến '+doc(a[1]):a.map(doc).join(', ')})
   .replace(new RegExp(N,'g'),doc);
 }
-const hush=()=>{recStop();try{SY&&(SY.speaking||SY.pending)&&SY.cancel()}catch(e){}};
+const hush=()=>{recStop();musUp();try{SY&&(SY.speaking||SY.pending)&&SY.cancel()}catch(e){}};
 function say(t,soft,keys){
  if(!$('vo').checked)return;
  if(soft&&recBusy())return;
@@ -1150,7 +1172,7 @@ function utter(t,onErr){
  const vs=viV(),v=curV(vs),u=new SpeechSynthesisUtterance(docSo(t));
  u.lang='vi-VN';if(v)u.voice=v;u.rate=VSET.rate;u.pitch=VSET.pitch;
  u.onerror=e=>{if(!/interrupted|canceled/.test(e.error||'')&&onErr)onErr(v)};
- lastU=u;SY.speak(u);
+ lastU=u;musDuck(u,t);SY.speak(u);
 }
 const WIN=/Windows/.test(AG),MAC=/Macintosh/.test(AG)&&!IOS;
 const MORE=IOS?'Muốn thêm giọng, anh/chị vào Cài đặt của iPhone, mở Trợ năng, tìm phần đọc nội dung rồi chọn Giọng nói, Tiếng Việt.':MAC?'Muốn thêm giọng, anh/chị mở Cài đặt hệ thống của máy Mac, vào Trợ năng, phần đọc nội dung, rồi quản lý giọng nói.':WIN?'Mở trang này bằng Microsoft Edge khi có mạng thường có thêm giọng nam và giọng nữ.':PHONE?'Muốn thêm giọng, anh/chị vào Cài đặt của điện thoại, tìm mục chuyển văn bản thành giọng nói.':'Muốn thêm giọng, anh/chị xem phần giọng đọc trong cài đặt của máy.';
@@ -1230,7 +1252,7 @@ const past=()=>NH.filter(x=>x.min<=nowMin()).map(x=>x.id);
 $('nh').addEventListener('change',e=>{const i=e.target.dataset.n;if(!i)return;const was=NS.s;NS.s=NH.map(x=>x.id).filter(k=>k==i?e.target.checked:was.includes(k));if(e.target.checked&&past().includes(i))okAdd([i]);saveN();drawN()});
 
 /* sound: three soft notes, whatever the player's own beep switch says */
-function nhSound(){audio();if(!ac)return;try{[0,.28,.56].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+.05+t;o.frequency.value=[659,784,988][i];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.25,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.5);o.start(a);o.stop(a+.55)})}catch(e){}}
+function nhSound(){audio();if(!ac)return;if(!dOn){musDown();setTimeout(()=>{if(!(SY&&SY.speaking))musUp()},1800)}try{[0,.28,.56].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+.05+t;o.frequency.value=[659,784,988][i];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.25,a+.03);g.gain.exponentialRampToValueAtTime(.001,a+.5);o.start(a);o.stop(a+.55)})}catch(e){}}
 const NO=window.Notification;let nReg=null;
 const regN=()=>{try{NO&&navigator.serviceWorker&&navigator.serviceWorker.register('nhac-sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{nReg=r}).catch(()=>{})}catch(e){}};
 function sysN(x){
@@ -1276,6 +1298,83 @@ if(NS.on){if(NO&&NO.permission=='granted')regN();document.addEventListener('poin
 setInterval(nhCheck,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nhCheck()});window.addEventListener('focus',nhCheck);window.addEventListener('pageshow',nhCheck);
 window.addEventListener('storage',e=>{if(e.key==NK){try{const o=JSON.parse(e.newValue||'{}');NS.on=o.on===true;if(Array.isArray(o.s))NS.s=NH.map(x=>x.id).filter(i=>o.s.includes(i));$('nhA').innerHTML='';drawN()}catch(x){}}});
 drawN();setTimeout(nhCheck,1200);
+/* ---------- music: five loops written for this page, fetched only when needed and mixed under the voice ---------- */
+const MK='gym-am',MU={on:true,v:60,t:'tap-1'},MLEN={"tap-3": 60.0, "vao": 53.333333, "gian": 60.952381, "tap-2": 64.0, "tap-1": 68.571429},MLEV={vao:.8,gian:.95};
+const TUNES=[['tap-1','Tươi sáng','Đàn guitar và mộc cầm, nhịp vừa'],['tap-2','Rộn ràng','Điện tử, nhịp đều, dễ bước theo'],['tap-3','Thư thả','Êm hơn, chậm hơn một chút']];
+const MHEAD={'tap-1':8.57,'tap-2':8,'tap-3':10}; /* where the melody comes in, for trying a tune out */
+const SLOW=['roll','neck','chest','back','hip','bal','eye','breath'];
+try{const o=JSON.parse(localStorage.getItem(MK)||'{}');if(typeof o.on=='boolean')MU.on=o.on;if(o.v>=5&&o.v<=100)MU.v=+o.v;if(TUNES.some(x=>x[0]==o.t))MU.t=o.t}catch(e){}
+const saveMu=()=>{try{localStorage.setItem(MK,JSON.stringify(MU))}catch(e){}};
+let mOut=null,mDuck=null,deck=null,mWant,mBad=0,mTry=0,dTok=0,dTm=null,dOn=false;const mPos={},mBuf={};
+const mVol=()=>Math.pow(MU.v/100,1.6)*.95;
+const glide=(p,v,s)=>{const t=ac.currentTime,c=p.value;p.cancelScheduledValues(t);p.setValueAtTime(c,t);p.linearRampToValueAtTime(v,t+s)};
+function mInit(){
+ if(mOut)return true;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();mOut=ac.createGain();mDuck=ac.createGain();mDuck.gain.value=dOn?.2:1;mOut.gain.value=mVol();mDuck.connect(mOut);mOut.connect(ac.destination);
+  /* a call, a lock screen or the voice can halt the sound on a phone; ask for it back while the page is in front */
+  ac.onstatechange=()=>{if(ac.state!='running'&&ac.state!='closed'&&deck&&!document.hidden)setTimeout(mWake,400)}}catch(e){mOut=null;return false}
+ return true;
+}
+function mWake(){try{if(ac&&ac.state!='running'&&ac.state!='closed'){const p=ac.resume();p&&p.catch&&p.catch(()=>{})}}catch(e){}}
+function mLoad(n){
+ if(!mBuf[n])mBuf[n]=fetch('nhac/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>{const p=ac.decodeAudioData(a,ok,no);p&&p.catch&&p.catch(no)})).then(b=>{for(const k in mBuf)if(k!=n&&/^tap/.test(k)&&/^tap/.test(n)&&k!=MU.t)delete mBuf[k];return b}).catch(e=>{delete mBuf[n];throw e});
+ return mBuf[n];
+}
+/* one pass of the loop starts exactly where the last one's bar ends, and its ringing tail overlaps, so there is no seam */
+function mPass(d,k){
+ const s=ac.createBufferSource();s.buffer=d.b;s.connect(d.g);const at=d.t0+k*d.L,late=ac.currentTime-at;
+ if(late>0)s.start(0,late);else s.start(at);
+ d.src.push(s);s.onended=()=>{d.src=d.src.filter(x=>x!=s);if(!d.off)mPass(d,++d.k)};
+}
+function mOff(s){if(!deck)return;const d=deck;deck=null;d.off=true;mPos[d.n]=(((ac.currentTime-d.t0)%d.L)+d.L)%d.L;glide(d.g.gain,0,s);d.src.forEach(x=>{try{x.stop(ac.currentTime+s+.05)}catch(e){}})}
+function mPlay(n,b){
+ const was=!!deck;mOff(1.6);if(st.run&&st.i==0&&st.left>R[st.r].s[0][1]-6)mPos[n]=0;const g=ac.createGain();g.gain.value=0;g.connect(mDuck);
+ const d=deck={n,b,g,L:MLEN[n],t0:ac.currentTime+.05-(mPos[n]||0),src:[],k:1,off:false};mPass(d,0);mPass(d,1);glide(g.gain,MLEV[n]||1,n=='vao'?(was?2.4:3):1.4);
+}
+/* fetch the next likely tune ahead of time, so pressing the start button changes the music at once; not on a data-saving connection */
+let mPre=null;function mAhead(){const c=navigator.connection;if(!MU.on||(c&&c.saveData)||!deck||(ac.state!='running'))return;const x=deck.n=='vao'?MU.t:'gian';if(!mBuf[x])mLoad(x).catch(()=>{})}
+const onPlayer=()=>location.hash=='#tap-luyen';
+function mNeed(){
+ if(!MU.on)return null;
+ if(mTry>Date.now()&&!st.run)return MU.t;
+ if(st.run)return SLOW.includes(R[st.r].s[st.i][0])?'gian':MU.t;
+ if(document.hidden)return null;
+ if(!st.fin&&onPlayer()&&(st.i>0||st.left<R[st.r].s[0][1]))return null; /* paused */
+ return 'vao';
+}
+function mSync(){
+ const n=mNeed();if(n===mWant)return;if(n&&mBad>Date.now())return;
+ if(!n){mWant=n;if(ac)mOff(.5);return}
+ if(!mInit())return;mWant=n;
+ mLoad(n).then(b=>{if(mWant===n&&!(deck&&deck.n==n))mPlay(n,b);clearTimeout(mPre);mPre=setTimeout(mAhead,2500)}).catch(()=>{if(mWant===n){mWant=undefined;mBad=Date.now()+20000;if(deck&&deck.n!=n&&n!='gian'&&st.run)return;}});
+}
+/* the voice comes first: the music drops at once and returns when the voice ends, or by the length of the text if the browser never says so */
+function musDuck(u,t){
+ const k=++dTok,end=()=>{if(k==dTok)musUp()},was=u.onerror,sec=String(t).split(/\s+/).length*.34/((u.rate||1))+1.2,t1=Date.now()+sec*2200;
+ musDown();u.onend=end;u.onerror=e=>{end();if(was)was.call(u,e)};
+ const look=()=>{if(k!=dTok||!dOn)return;if(SY&&SY.speaking&&Date.now()<t1)dTm=setTimeout(look,400);else end()};clearTimeout(dTm);dTm=setTimeout(look,sec*1000);
+}
+function musDown(){dOn=true;if(mDuck)glide(mDuck.gain,.2,.12)}
+function musUp(){dTok++;clearTimeout(dTm);if(!dOn)return;dOn=false;if(mDuck)glide(mDuck.gain,1,.8)}
+function drawMu(){
+ const b=$('mB'),l=MU.on?'Tắt nhạc':'Bật nhạc';b.setAttribute('aria-pressed',MU.on);b.setAttribute('aria-label',l);b.title=l;$('muO').checked=MU.on;$('muV').value=MU.v;$('muN').textContent=MU.v+'%';
+ document.querySelectorAll('input[name=mt]').forEach(e=>{e.checked=e.value==MU.t});
+}
+function mSet(on){MU.on=on;saveMu();mBad=0;if(!on)mTry=0;drawMu();if(on){mInit();mWake()}mSync();$('muM').textContent=''}
+$('muL').innerHTML=TUNES.map(x=>'<label><input type="radio" name="mt" value="'+x[0]+'"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>').join('');
+$('muI').textContent=(IOS?'Không nghe thấy nhạc thì anh/chị tắt chế độ im lặng của iPhone. ':'')+'Các bản nhạc được soạn riêng cho trang này.';
+$('mB').onclick=()=>mSet(!MU.on);$('muO').onchange=()=>mSet($('muO').checked);
+$('muV').oninput=()=>{MU.v=+$('muV').value;$('muN').textContent=MU.v+'%';if(mOut)glide(mOut.gain,mVol(),.08)};$('muV').onchange=saveMu;
+$('muL').onchange=e=>{MU.t=e.target.value;saveMu();drawMu();if(!MU.on){$('muM').textContent='Nhạc đang tắt. Bật nhạc ở trên để nghe thử.';return}$('muM').textContent=st.run?'':'Đang phát thử vài giây.';if(!st.run){mPos[MU.t]=MHEAD[MU.t];mTry=Date.now()+15000}mSync()};
+document.querySelectorAll('.muB').forEach(b=>b.onclick=()=>{drawMu();$('muM').textContent='';const d=$('mu');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+const muEnd=()=>{if(mTry){mTry=0;for(const x of TUNES)delete mPos[x[0]];mSync();for(const x of TUNES)delete mPos[x[0]]}};
+$('mu').addEventListener('close',muEnd);$('mu').addEventListener('click',e=>{if(e.target==$('mu')&&$('mu').close)$('mu').close()});
+$('muX').onclick=e=>{if(!$('mu').showModal){e.preventDefault();$('mu').removeAttribute('open');muEnd()}};
+/* browsers keep a page silent until it is touched: every touch outside the music button is a chance to start, or to come back after a call */
+const mTouch=e=>{if(!MU.on||(e.target&&e.target.closest&&e.target.closest('#mB')))return;if(mInit())mWake()};
+for(const k of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(k,mTouch,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{mSync();if(!document.hidden&&MU.on&&deck)mWake()});window.addEventListener('hashchange',mSync);
+setInterval(mSync,300);drawMu();
 
 /* ---------- tabs ---------- */
 const TABS=['hom-nay','tap-luyen','an-uong','tong-quan'];

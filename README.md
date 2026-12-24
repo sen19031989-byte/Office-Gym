@@ -4,4 +4,6 @@ Bài tập giữa giờ cho người làm văn phòng: bốn bài 2 đến 5 ph�
 
 Nội dung mang tính hướng dẫn chung, không thay cho lời khuyên của bác sĩ. Dừng ngay nếu đau, chóng mặt hoặc khó thở.
 
+Các bản nhạc trong trang được soạn riêng cho trang này.
+
 Phông chữ Be Vietnam Pro dùng theo giấy phép SIL Open Font License 1.1, xem OFL.txt.
