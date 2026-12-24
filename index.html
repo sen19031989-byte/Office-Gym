@@ -827,6 +827,28 @@ function beep(f){if(!$('snd').checked||!ac)return;try{const o=ac.createOscillato
 
 /* narration: the device's own voice, nothing is sent anywhere */
 const SY=window.speechSynthesis;
+/* numbers as Vietnamese words, only for the voice: some devices read "20-20-20" digit by digit */
+function docSo(t){
+ const D=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+ const so=n=>{
+  if(n<10)return D[n];
+  if(n<20)return 'mười'+(n%10?' '+(n==15?'lăm':D[n%10]):'');
+  if(n<100){const u=n%10;return D[(n-u)/10]+' mươi'+(u?' '+(u==1?'mốt':u==4?'tư':u==5?'lăm':D[u]):'')}
+  if(n<1000){const r=n%100;return D[(n-r)/100]+' trăm'+(r?(r<10?' lẻ ':' ')+so(r):'')}
+  if(n<1e6){const r=n%1000;return so((n-r)/1000)+' nghìn'+(r?(r<100?' không trăm '+(r<10?'lẻ ':''):' ')+so(r):'')}
+  const r=n%1e6;return so((n-r)/1e6)+' triệu'+(r?' '+so(r):'')};
+ const le=s=>s[0]=='0'?s.split('').map(c=>D[c]).join(' '):so(+s);
+ const N='\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:[,.]\\d{1,2}(?!\\d))?';
+ const doc=s=>{if(/^\d{1,3}(\.\d{3})+$/.test(s))return so(+s.replace(/\./g,''));const p=s.split(/[,.]/);return p[0].length>9?p[0].split('').map(c=>D[c]).join(' '):so(+p[0])+(p[1]?' phẩy '+le(p[1]):'')};
+ const gt=s=>+(/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s.replace(',','.'));
+ const DV={s:'giây',m:'mét',cm:'xăng ti mét',km:'ki lô mét',kg:'ki lô gam','%':'phần trăm'};
+ return String(t)
+  .replace(/(\d)\s*(%|(?:cm|km|kg|s|m)(?![A-Za-zÀ-ỹ]))/g,(_,a,b)=>a+' '+DV[b])
+  .replace(/\b(\d{1,2}):(\d{2})(?!\d)/g,(_,a,b)=>so(+a)+' giờ'+(+b?' '+so(+b):''))
+  .replace(/\b(\d+),5 (phút|giờ)/g,(_,a,b)=>+a?so(+a)+' '+b+' rưỡi':'nửa '+b)
+  .replace(new RegExp('(?:'+N+')(?:\\s*[-–—]\\s*(?:'+N+'))+','g'),c=>{const a=c.split(/\s*[-–—]\s*/);return a.length==2&&gt(a[0])<gt(a[1])?doc(a[0])+' đến '+doc(a[1]):a.map(doc).join(', ')})
+  .replace(new RegExp(N,'g'),doc);
+}
 const hush=()=>{recStop();try{SY&&(SY.speaking||SY.pending)&&SY.cancel()}catch(e){}};
 function say(t,soft,keys){
  if(!$('vo').checked)return;
@@ -854,7 +876,7 @@ async function awake(on){document.body.classList.toggle('run',on);try{if(on&&!WL
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.run)awake(true)});
 function sayMove(first){
  const s=R[st.r].s[st.i],m=M[s[0]],n=(s[0]=='walk'||s[0]=='stroll')?s[1]+' giây':m.d;
- say((first?'Bắt đầu nào. ':'Tiếp theo. ')+m.n+', '+n+'. '+m.how.slice(0,s[1]>=40?4:2).join(' '),false,[first?'start':'next',s[0]]);
+ say((first?'Bắt đầu nào. ':'Tiếp theo. ')+m.n+(/\d$/.test(m.n)?'. ':', ')+n+'. '+m.how.slice(0,s[1]>=40?4:2).join(' '),false,[first?'start':'next',s[0]]);
 }
 function playR(id){
  stop();const r=R.findIndex(x=>x.id==id);if(r<0)return;
@@ -1074,7 +1096,7 @@ function nameV(v,i,vs){
 }
 let lastU=null;
 function utter(t,onErr){
- const vs=viV(),v=curV(vs),u=new SpeechSynthesisUtterance(t);
+ const vs=viV(),v=curV(vs),u=new SpeechSynthesisUtterance(docSo(t));
  u.lang='vi-VN';if(v)u.voice=v;u.rate=VSET.rate;u.pitch=VSET.pitch;
  u.onerror=e=>{if(!/interrupted|canceled/.test(e.error||'')&&onErr)onErr(v)};
  lastU=u;SY.speak(u);
