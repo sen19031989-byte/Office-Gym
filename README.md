@@ -1,1 +1,7 @@
-# Office-Gym
+# Gym Công Sở
+
+Bài tập giữa giờ cho người làm văn phòng: bốn bài 2 đến 5 phút, có hình làm mẫu, đồng hồ đếm giây và giọng hướng dẫn tiếng Việt của chính máy người dùng. Mở trang là tập được, không cần đăng nhập, không gửi dữ liệu đi đâu.
+
+Nội dung mang tính hướng dẫn chung, không thay cho lời khuyên của bác sĩ. Dừng ngay nếu đau, chóng mặt hoặc khó thở.
+
+Phông chữ Be Vietnam Pro dùng theo giấy phép SIL Open Font License 1.1, xem OFL.txt.
