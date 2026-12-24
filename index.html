@@ -768,20 +768,23 @@ function draw(mv,ps,a,opt){
 const still=(mv,k)=>({A:mv.P[k],B:mv.P[k],f:0});
 /* the office behind the drawn figure: a flat version of the same room */
 function scene(){
- const n=new Date(),h=(n.getHours()%12+n.getMinutes()/60)*30,m=n.getMinutes()*6,R=(x,y,w,h,c,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(r?' rx="'+r+'"':'')+' fill="var(--'+c+')"/>';
+ const E=dayOf(new Date()),R=(x,y,w,h,c,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(r?' rx="'+r+'"':'')+' fill="var(--'+c+')"/>';
  const leaf=(x,y,r,s,c)=>'<path d="M0 0C'+(-9*s)+' '+(-12*s)+' '+(-6*s)+' '+(-28*s)+' 0 '+(-38*s)+'C'+(6*s)+' '+(-28*s)+' '+(9*s)+' '+(-12*s)+' 0 0z" transform="translate('+x+' '+y+') rotate('+r+')" fill="var(--'+c+')"/>';
  let o=R(-100,0,400,200,'wl')+R(-100,0,400,15,'wl1');for(let i=0;i<5;i++)for(let j=0;j<3;j++)o+=R(-84+i*78+j*10,4,7,6,'cl',1);
- for(const [x,w,y] of [[-46,58,72],[14,58,44],[74,58,80],[196,58,58],[256,44,76]]){o+=R(x,15,w,143,'sky');for(let q=0;q<4;q++)o+=R(x+3+q*14,96-(q*17+x&15),11,60,'bd');o+=R(x,15,w,y-15,'wl')+R(x,y-1.5,w,2,'fr')+R(x-2,15,2.5,143,'fr')}
+ for(const [x,w,y] of [[-46,58,72],[14,58,44],[74,58,80],[196,58,58],[256,44,76]]){o+='<rect data-sky x="'+x+'" y="15" width="'+w+'" height="143" fill="'+E.sky+'"/>';for(let q=0;q<4;q++)o+=R(x+3+q*14,96-(q*17+x&15),11,60,'bd');o+=R(x,15,w,y-15,'wl')+R(x,y-1.5,w,2,'fr')+R(x-2,15,2.5,143,'fr')}
  o+=R(-100,154,400,46,'fl')+'<path d="M-20 158H160L200 200H-60z" fill="var(--fl1)" opacity=".35"/>';
  o+=R(134,15,60,143,'cr1')+R(100,34,34,124,'wd');for(const y of [38,64])for(let i=0;i<7;i++)o+=R(103+i*4,y+3,3.2,19,i%4==3?'sm1':'sm0');for(const y of [60,86])o+=R(100,y,34,2.5,'wd1');
  o+=R(-100,24,46,134,'wd');for(let y=28;y<92;y+=21)for(const x of [-97,-75])o+=R(x,y,19,18,'wd0');for(const x of [-97,-75])o+=R(x,94,19,60,'wd1')+'<circle cx="'+(x<-80?-81:-72)+'" cy="106" r="1.6" fill="var(--cr1)"/>';
  for(const x of [-8,96])o+=R(x,72,34,20,'ey',2);
  o+=R(-30,88,184,66,'cr')+R(-32,86,188,3.5,'cr1',1)+R(61,88,2.5,66,'cr1')+R(-30,153,184,2,'cr1');
  o+='<g>'+leaf(140,88,-50,.6,'lf0')+leaf(141,88,42,.65,'lf')+leaf(141,88,-8,.7,'lf1')+leaf(139,88,-105,.5,'lf')+'</g>';
- o+='<circle cx="164" cy="38" r="15.5" fill="var(--fr)"/><circle cx="164" cy="38" r="12.5" fill="var(--ckf)"/><path d="M164 38V31" stroke="var(--ey)" stroke-width="2.2" stroke-linecap="round" transform="rotate('+n1(h)+' 164 38)"/><path d="M164 38V28.5" stroke="var(--ac)" stroke-width="1.5" stroke-linecap="round" transform="rotate('+m+' 164 38)"/>';
+ o+='<circle cx="164" cy="38" r="15.5" fill="var(--fr)"/><circle cx="164" cy="38" r="12.5" fill="var(--ckf)"/><g data-ck>'+ckHands()+'</g>';
  o+='<path d="M181 160V104" stroke="var(--ey)" stroke-width="2.5"/><ellipse cx="181" cy="161" rx="13" ry="3.5" fill="var(--ey)"/><circle cx="181" cy="96" r="17" fill="var(--cr1)" opacity=".55"/>';for(let i=0;i<3;i++)o+='<path d="M181 96c-6-4-8-11-3-14 6-1 7 7 3 14z" fill="var(--b2)" transform="rotate('+i*120+' 181 96)"/>';
  return o+'<circle cx="181" cy="96" r="17" fill="none" stroke="var(--ey)" stroke-width="1.6"/><circle cx="181" cy="96" r="2.6" fill="var(--b2)"/>';
 }
+const ckHands=()=>{const n=new Date(),h=(n.getHours()%12+n.getMinutes()/60)*30,m=n.getMinutes()*6;return '<path d="M164 38V31" stroke="var(--ey)" stroke-width="2.2" stroke-linecap="round" transform="rotate('+n1(h)+' 164 38)"/><path d="M164 38V28.5" stroke="var(--ac)" stroke-width="1.5" stroke-linecap="round" transform="rotate('+m+' 164 38)"/>'};
+/* the drawn room keeps time too */
+{let k=0;setInterval(()=>{const q=Math.floor(Date.now()/6e4);if(q==k||document.hidden)return;k=q;const c=ckHands(),s=dayOf(new Date()).sky;document.querySelectorAll('[data-ck]').forEach(g=>g.innerHTML=c);document.querySelectorAll('[data-sky]').forEach(r=>r.setAttribute('fill',s))},1000)}
 
 /* ---------- moves ---------- */
 /* arrow paths: around a shoulder, over the head, and beside the body */
@@ -947,6 +950,23 @@ function poseAt(mv,tt){
  let acc=0;for(let i=0;i<mv.ph.length;i++){const p=mv.ph[i];if(tt<acc+p[1]||i==mv.ph.length-1){const f=p[1]?Math.min(1,(tt-acc)/p[1]):1;return [i,{A:mv.P[p[2]],B:mv.P[p[3]],f:RM?1:mv.lin?.5*f+.5*(f*f*(3-2*f)):ease(f),ex:RM?null:p[5]}]}acc+=p[1]}
 }
 
+/* ---------- the sun over Hà Nội: height and compass direction for a day and a time on the wall clock (low-precision solar formulas of the Astronomical Almanac, good to about 0.02 degrees) ---------- */
+const PLACE={lat:21.03,lon:105.85,utc:7},HUONG_CUA_SO=180; /* the compass direction the office windows face: 0 north, 90 east, 180 south, 270 west */
+function sunAt(d){
+ const J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())/864e5-PLACE.utc/24+2440587.5-2451545,g=(357.528+.9856003*J)*RAD,q=280.46+.9856474*J,l=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=(23.439-4e-7*J)*RAD;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),dc=Math.asin(Math.sin(e)*Math.sin(l)),H=((18.697374558+24.06570982441908*J)*15+PLACE.lon)*RAD-ra,f=PLACE.lat*RAD;
+ let h=Math.asin(Math.sin(f)*Math.sin(dc)+Math.cos(f)*Math.cos(dc)*Math.cos(H))/RAD;const az=(Math.atan2(-Math.cos(dc)*Math.sin(H),Math.sin(dc)*Math.cos(f)-Math.cos(dc)*Math.cos(H)*Math.sin(f))/RAD+360)%360;
+ if(h>-1.2)h+=.0167/Math.tan((h+10.3/(h+5.11))*RAD); /* the air lifts a low sun a little */
+ return {h,az};
+}
+/* what the day looks like: sun direction in the room, light and sky. The windows are in the far wall, so that wall looks HUONG_CUA_SO */
+const SKY=[[-18,'#0b1030','#1b2350'],[-8,'#1c2658','#5a4a7c'],[-3,'#40518f','#e08a6a'],[1,'#6f8ec4','#ffb27a'],[7,'#7db8e6','#ffe0b0'],[18,'#7cc6ee','#d2ecf2'],[45,'#6cbcf0','#cdeaf5']];
+function dayOf(d){
+ const s=sunAt(d),r=(((s.az-HUONG_CUA_SO)%360+540)%360-180)*RAD,h=Math.max(s.h,.5)*RAD,st=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+ let i=0;while(i<SKY.length-2&&s.h>SKY[i+1][0])i++;const f=Math.max(0,Math.min(1,(s.h-SKY[i][0])/(SKY[i+1][0]-SKY[i][0]))),mx=k=>'#'+hx(SKY[i][k]).map((v,j)=>Math.round(v+(hx(SKY[i+1][k])[j]-v)*f).toString(16).padStart(2,'0')).join('');
+ /* in: how squarely the sun stands before the windows; up: how much of it is over the horizon; day: daylight indoors; warm: low red sun */
+ return {...s,dir:[Math.cos(h)*Math.sin(r),Math.sin(h),-Math.cos(h)*Math.cos(r)],rel:r/RAD,in:s.h>0?st(0,.35,Math.cos(r)*Math.cos(h)):0,up:st(-.6,3,s.h),day:st(-7,9,s.h),warm:1-st(3,26,s.h),sky:mx(1),sky1:mx(2)};
+}
 /* ---------- muscles: which ones each move works, their names, and pictures drawn for this page ---------- */
 const MUS={"walk":{"k":{"p":["quad","glmax","gast"],"s":["ham","ilio","tib"],"h":["glmed","rec"]},"p":[[{"f":"walk-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0],["ilio","s","L",72.8,23.1],["quad","p","L",22.2,49.0],["tib","s","L",17.7,72.1]],"v":"a4ff1a"},{"f":"walk-1b.webp","w":158,"h":520,"l":[["glmed","h","R",84.8,21.9],["glmax","p","R",73.4,31.5],["ham","s","R",74.7,44.8],["gast","p","R",75.3,69.2]],"v":"c1a9e2"}]],"m":[226,330],"v":"058557"},"sit":{"k":{"p":["quad","glmax"],"s":["ham","add"],"h":["es","rec","sol"]},"p":[[{"f":"sit-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0],["add","s","L",41.8,35.8],["quad","p","L",22.2,49.0]],"v":"59678d"},{"f":"sit-1b.webp","w":158,"h":520,"l":[["es","h","R",59.5,16.5],["glmax","p","R",73.4,31.5],["ham","s","R",74.7,44.8],["sol","h","R",75.9,80.4]],"v":"2deb81"}]],"m":[226,330],"v":"66e461"},"calf":{"k":{"p":["gast","sol"],"s":["per","foot"],"h":["quad","glmax","rec"]},"p":[[{"f":"calf-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0],["quad","h","L",22.2,49.0],["foot","s","L",29.7,98.3]],"v":"5cfcb1"},{"f":"calf-1b.webp","w":158,"h":520,"l":[["glmax","h","R",79.1,30.6],["gast","p","R",75.9,68.8],["sol","p","R",75.9,80.4],["per","s","R",83.5,89.2]],"v":"33c124"}]],"m":[226,330],"v":"95212d"},"push":{"k":{"p":["pec","tri"],"s":["delA","serr"],"h":["rec","glmax"]},"p":[[{"f":"push-1.webp","w":426,"h":440,"l":[["pec","p","L",31.1,33.0],["rec","h","L",39.9,67.0],["delA","s","R",75.7,22.7],["serr","s","R",70.4,46.0]],"v":"918ef8"}],[{"f":"push-2.webp","w":359,"h":440,"l":[["tri","p","L",13.9,29.5],["glmax","h","R",64.1,82.7]],"v":"6471b7"}]],"m":[226,330],"v":"cb7e7b"},"roll":{"k":{"p":["trapU","trapM"],"s":["lev","rhom","trapL"]},"p":[[{"f":"roll-1.webp","w":407,"h":440,"l":[["lev","s","L",38.0,47.2],["rhom","s","L",41.1,64.2],["trapU","p","R",58.9,45.5],["trapM","p","R",60.7,59.1],["trapL","s","R",57.7,73.9]],"v":"c3a906"}]],"m":[226,330],"v":"c08bcb"},"neck":{"k":{"t":["scal","trapU","scm","lev"]},"p":[[{"f":"neck-1.webp","w":421,"h":440,"l":[["scm","t","L",41.5,60.8],["scal","t","R",67.6,59.7],["trapU","t","R",76.5,61.4]],"v":"360df8"}],[{"f":"neck-2.webp","w":458,"h":440,"l":[["lev","t","L",38.2,56.8],["trapU","t","R",58.9,55.1]],"v":"787b03"}]],"m":[226,330],"v":"9edf19"},"chest":{"k":{"t":["pec","delA"],"p":["trapM","rhom"],"s":["delP"]},"p":[[{"f":"chest-1.webp","w":586,"h":440,"l":[["pec","t","L",32.0,47.2],["delA","t","R",83.1,32.4]],"v":"e8f14f"}],[{"f":"chest-2.webp","w":493,"h":440,"l":[["rhom","p","L",42.1,40.9],["delP","s","L",14.7,48.9],["trapM","p","R",59.3,35.8]],"v":"c7a03d"}]],"m":[226,330],"v":"6566da"},"back":{"k":{"t":["rec","obl"],"p":["es"],"s":["glmax"],"h":["quad"]},"p":[[{"f":"back-1a.webp","w":235,"h":520,"l":[["obl","t","L",25.5,32.3],["rec","t","L",40.2,21.9],["quad","h","L",22.3,80.8]],"v":"f3e5ec"},{"f":"back-1b.webp","w":235,"h":520,"l":[["es","p","R",60.0,31.4],["glmax","s","R",73.4,53.4]],"v":"d768aa"}]],"m":[226,330],"v":"a5b7e9"},"hip":{"k":{"t":["ilio","rf"],"p":["glmax"],"h":["quad2"]},"p":[[{"f":"hip-1.webp","w":220,"h":440,"l":[["quad2","h","L",22.3,75.5],["ilio","t","R",73.2,32.7],["rf","t","R",77.3,64.8]],"v":"c80d2f"}],[{"f":"hip-2.webp","w":440,"h":440,"l":[["glmax","p","L",29.0,53.4]],"v":"dc57c8"}]],"m":[226,330],"v":"2a234c"},"bal":{"k":{"p":["glmed"],"s":["gast","tib","per","foot"],"h":["rec","es"]},"p":[[{"f":"bal-1a.webp","w":158,"h":520,"l":[["rec","h","L",33.5,9.4],["tib","s","L",78.5,72.7],["foot","s","L",84.8,98.5]],"v":"198c59"},{"f":"bal-1b.webp","w":158,"h":520,"l":[["es","h","R",69.0,18.1],["glmed","p","R",23.4,23.5],["gast","s","R",34.8,69.0],["per","s","R",26.6,83.8]],"v":"2e3875"}]],"m":[226,330],"v":"4d1b18"},"eye":{"k":{"t":["cil","mr"],"s":["orb"]},"p":[[{"f":"eye-1.webp","w":355,"h":440,"l":[["mr","t","L",21.9,5.0],["cil","t","R",69.8,45.5],["lens","","R",54.6,46.4]],"v":"4d2e12"}],[{"f":"eye-2.webp","w":372,"h":440,"l":[["orb","s","R",63.9,44.1]],"v":"c45312"}]],"m":[242,300],"v":"7122b6"},"breath":{"k":{"p":["dia"],"s":["inter"]},"p":[[{"f":"breath-1.webp","w":379,"h":440,"l":[["inter","s","L",38.9,57.4],["dia","p","R",61.9,72.7]],"v":"9aa4da"}]],"m":[258,300],"v":"e957fe"},"march":{"k":{"p":["ilio","quad"],"s":["glmax","gast"],"h":["rec","glmed"]},"p":[[{"f":"march-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0],["ilio","p","L",72.8,23.1],["quad","p","L",22.2,49.0]],"v":"6923e0"},{"f":"march-1b.webp","w":158,"h":520,"l":[["glmed","h","R",84.8,21.9],["glmax","s","R",73.4,31.5],["gast","s","R",75.3,69.2]],"v":"19311d"}]],"m":[226,330],"v":"a169ad"},"swing":{"k":{"p":["ilio","glmax"],"s":["ham","quad"],"h":["glmed","rec"]},"p":[[{"f":"swing-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0],["ilio","p","L",72.8,23.1],["quad","s","L",22.2,49.0]],"v":"9115ee"},{"f":"swing-1b.webp","w":158,"h":520,"l":[["glmed","h","R",84.8,21.9],["glmax","p","R",73.4,31.5],["ham","s","R",74.7,44.8]],"v":"33f061"}]],"m":[226,330],"v":"84f388"},"legx":{"k":{"p":["quad"],"s":["tib"],"h":["rec"]},"p":[[{"f":"legx-1a.webp","w":158,"h":520,"l":[["rec","h","L",40.5,10.0]],"v":"b28404"},{"f":"legx-1b.webp","w":158,"h":520,"l":[["quad","p","R",61.4,40.6],["tib","s","R",61.4,71.3]],"v":"d34661"}]],"m":[226,330],"v":"bd90cc"},"twist":{"k":{"p":["obl"],"s":["es"]},"p":[[{"f":"twist-1.webp","w":421,"h":440,"l":[["obl","p","L",24.9,78.4]],"v":"9ff741"}],[{"f":"twist-2.webp","w":421,"h":440,"l":[["es","s","R",58.1,54.0]],"v":"d79221"}]],"m":[226,330],"v":"821f58"},"side":{"k":{"t":["obl","lat"],"h":["glmed"]},"p":[[{"f":"side-1.webp","w":421,"h":440,"l":[["obl","t","L",29.7,60.2],["glmed","h","R",84.2,77.3]],"v":"0d2aa9"}],[{"f":"side-2.webp","w":440,"h":440,"l":[["lat","t","R",69.9,40.3]],"v":"86cce3"}]],"m":[226,330],"v":"eb1a72"},"cross":{"k":{"t":["delP","inf"],"s":["bic"]},"p":[[{"f":"cross-1.webp","w":620,"h":440,"l":[["delP","t","L",18.5,40.3],["inf","t","R",27.8,41.5]],"v":"4b230f"}],[{"f":"cross-2.webp","w":568,"h":440,"l":[["bic","s","L",14.1,60.8]],"v":"b63f69"}]],"m":[226,330],"v":"4d135b"},"wrist":{"k":{"t":["faF"]},"p":[[{"f":"wrist-1.webp","w":668,"h":440,"l":[["faF","t","L",19.5,28.4]],"v":"65f764"}]],"m":[226,330],"v":"04c521"},"hamst":{"k":{"t":["ham","gast"],"h":["es"]},"p":[[{"f":"hamst-1a.webp","w":158,"h":520,"l":[["es","h","L",39.9,17.3]],"v":"aa06f1"},{"f":"hamst-1b.webp","w":158,"h":520,"l":[["ham","t","R",58.9,47.7],["gast","t","R",59.5,67.3]],"v":"32e307"}]],"m":[226,330],"v":"8aedc9"}},MNM={"quad":["Đùi trước","cơ tứ đầu đùi"],"quad2":["Đùi chân trước","cơ tứ đầu đùi"],"rf":["Đùi trước chân sau","cơ thẳng đùi"],"ham":["Đùi sau","các cơ gân kheo"],"add":["Đùi trong","các cơ khép"],"glmax":["Mông","cơ mông lớn"],"glmed":["Hông ngoài","cơ mông nhỡ"],"gast":["Bắp chân","cơ bụng chân"],"sol":["Bắp chân dưới","cơ dép"],"tib":["Cẳng chân trước","cơ chày trước"],"per":["Cẳng chân ngoài","các cơ mác"],"foot":["Bàn chân","các cơ gan bàn chân"],"ilio":["Gập hông","cơ thắt lưng chậu, nằm sâu"],"rec":["Bụng trước","cơ thẳng bụng"],"obl":["Bụng bên","cơ chéo bụng"],"es":["Dọc sống lưng","cơ dựng sống"],"trapU":["Gáy xuống vai","cơ thang trên"],"trapM":["Lưng trên","cơ thang giữa"],"trapL":["Dưới bả vai","cơ thang dưới"],"rhom":["Giữa hai bả vai","cơ trám, nằm sâu"],"lev":["Cổ sau bên","cơ nâng vai, nằm sâu"],"scm":["Cổ trước bên","cơ ức đòn chũm"],"scal":["Cổ bên","các cơ bậc thang"],"pec":["Ngực","cơ ngực lớn"],"delA":["Vai trước","cơ delta trước"],"delP":["Vai sau","cơ delta sau"],"tri":["Bắp tay sau","cơ tam đầu"],"serr":["Cạnh sườn","cơ răng trước"],"dia":["Cơ hoành","vòm cơ dưới phổi"],"inter":["Giữa các xương sườn","cơ liên sườn ngoài"],"cil":["Cơ điều tiết","cơ thể mi"],"mr":["Cơ đưa mắt vào trong","cơ thẳng trong"],"orb":["Mí mắt","cơ vòng mi"],"lat":["Lườn và lưng bên","cơ lưng rộng"],"inf":["Mặt sau bả vai","cơ dưới gai"],"bic":["Bắp tay trước","cơ nhị đầu"],"faF":["Cẳng tay trong","các cơ gấp cổ tay"],"lens":["Thủy tinh thể","ống kính của mắt"]},MFE={"march":"Bẹn và đùi trước làm việc khi nâng gối, người ấm lên nhanh.","swing":"Khớp hông lỏng dần, mông siết nhẹ khi chân đưa ra sau.","legx":"Đùi trước siết cứng khi gối duỗi thẳng.","twist":"Bụng bên và dọc sống lưng căng nhẹ khi xoay. Không được thấy đau nhói ở lưng.","side":"Căng dọc lườn phía tay vươn lên, từ hông đến nách.","cross":"Căng ở phía sau vai của tay được kéo, vai không nhô lên.","wrist":"Căng nhẹ mặt trong cẳng tay, từ cổ tay đến khuỷu. Thấy tê thì buông ra.","hamst":"Căng phía sau đùi và bắp chân của chân duỗi, lưng vẫn thẳng.","walk":"Bắp chân và mông đẩy người đi tới, đùi hơi ấm lên.","sit":"Đùi trước và mông căng nặng nhất lúc vừa rời ghế và lúc hạ chậm xuống.","calf":"Bắp chân co cứng lại khi nhón cao, rồi giãn dần khi hạ gót.","push":"Ngực và bắp tay sau mỏi dần, bụng và mông siết nhẹ cho người thẳng.","roll":"Gáy và vai ấm lên, hai bả vai trượt lên, ra sau rồi xuống.","neck":"Căng nhẹ dọc bên cổ đối diện hướng nghiêng, từ sau tai xuống vai. Không được thấy đau.","chest":"Căng ngang ngực và trước vai, hai bả vai ép lại gần nhau.","back":"Bụng trước căng nhẹ, mông và lưng dưới giữ người. Thắt lưng không được đau nhói.","hip":"Căng ở bẹn và đùi trước của chân sau, mông chân sau siết lại.","bal":"Bên hông của chân trụ mỏi dần, cổ chân rung nhẹ để giữ thăng bằng.","eye":"Mắt nhẹ đi: nhìn xa thì cơ điều tiết và cơ đưa mắt vào trong được nghỉ, chớp mắt làm mắt bớt khô.","breath":"Bụng phồng ra khi cơ hoành hạ xuống lúc hít vào, xẹp lại khi thở ra. Vai không nhấc lên."};
 const MKD={p:['mp','Cơ chính'],s:['ms','Cơ phụ'],h:['mh','Giữ người vững'],t:['mz','Được kéo giãn']};
@@ -1012,19 +1032,27 @@ class Mesh{
 /* ---- shaders ---- */
 const VS=`#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 c;layout(location=3) in vec2 m;
-uniform mat4 VP,M,L;out vec3 wp,wn,vc,lp;out vec2 vm;out vec3 op;
-void main(){vec4 w=M*vec4(p,1.);wp=w.xyz;op=p;wn=mat3(M)*n;vc=c;vm=m;vec4 l=L*w;lp=l.xyz*.5+.5;gl_Position=VP*w;}`;
+uniform mat4 VP,M,L,L2;out vec3 wp,wn,vc,lp,lq;out vec2 vm;out vec3 op;
+void main(){vec4 w=M*vec4(p,1.);wp=w.xyz;op=p;wn=mat3(M)*n;vc=c;vm=m;vec4 l=L*w;lp=l.xyz*.5+.5;l=L2*w;lq=l.xyz*.5+.5;gl_Position=VP*w;}`;
 const FS=`#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 wp,wn,vc,lp;in vec2 vm;in vec3 op;out vec4 o;
-uniform vec3 cam,kd,kc,sk,gd,rd,rc;uniform sampler2DShadow sh;uniform vec4 sp[14];uniform float night,texel,mini;uniform vec4 hz;
+in vec3 wp,wn,vc,lp,lq;in vec2 vm;in vec3 op;out vec4 o;
+uniform vec3 cam,kd,kc,sk,gd,rd,rc;uniform sampler2DShadow sh;uniform vec4 sp[14];uniform float night,texel,mini;uniform vec4 hz,us,win[6];uniform vec3 ud,uc;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
-float shade(float nl){
- if(lp.x<.002||lp.x>.998||lp.y<.002||lp.y>.998||lp.z>1.)return 1.;
- float a=h1(gl_FragCoord.xy)*6.283,s=0.,b=.0016+.004*(1.-nl);
- for(int i=0;i<14;i++){float r=sqrt((float(i)+.5)/14.)*texel*3.4;float t=a+float(i)*2.39996;s+=texture(sh,vec3(lp.xy+vec2(cos(t),sin(t))*r,lp.z-b));}
- return s/14.;}
+/* two shadow pictures side by side: the lamps on the left, the sun on the right */
+float shade(vec3 q,float nl,float side,float wide,float bias,int n){
+ if(q.x<.004||q.x>.996||q.y<.004||q.y>.996||q.z>1.)return 1.;
+ float a=h1(gl_FragCoord.xy+side*7.)*6.283,s=0.,b=bias*(1.+2.5*(1.-nl)),f=float(n);
+ for(int i=0;i<14;i++){if(i>=n)break;float r=sqrt((float(i)+.5)/f)*texel*wide,t=a+float(i)*2.39996;vec2 u=clamp(q.xy+vec2(cos(t),sin(t))*r,.002,.998);s+=texture(sh,vec3(u.x*.5+side*.5,u.y,q.z-b));}
+ return s/f;}
+/* does the sun reach this spot through a window? follows the ray back to the glass, past the partitions */
+float patchOf(vec3 p){
+ if(us.z<.01||ud.z>-.06)return 0.;
+ float t=(p.z+300.)/-ud.z;if(t<0.)return 0.;vec3 q=p+ud*t;float w=.8+t*.006,s=0.;
+ for(int i=0;i<6;i++){vec4 g=win[i];s+=smoothstep(g.x+1.8-w,g.x+1.8+w,q.x)*smoothstep(g.y-1.8+w,g.y-1.8-w,q.x)*smoothstep(g.z-w,g.z+w,q.y)*smoothstep(g.w+w,g.w-w,q.y);}
+ for(int i=0;i<2;i++){float z=i==0?-113.:-197.;if(p.z>z+3.){vec3 b=p+ud*((p.z-z)/-ud.z);s*=1.-smoothstep(69.,67.,b.y)*step(-55.,b.x)*step(b.x,63.);}}
+ return s*us.z;}
 vec3 tone(vec3 c){float x=min(c.r,min(c.g,c.b)),f=x<.08?x-6.25*x*x:.04;c-=f;float p=max(c.r,max(c.g,c.b));if(p<.76)return c;float d=.24,n=1.-d*d/(p+d-.76);c*=n/p;float g=1.-1./(.15*(p-n)+1.);return mix(c,vec3(n),g);}
 void main(){
  int k=int(vm.y+.5);vec3 N=normalize(wn),V=normalize(cam-wp),al=vc;float R=vm.x;
@@ -1037,8 +1065,12 @@ void main(){
  if(k==2)al*=.975+.05*ns(wp.xy*.55)+.02*ns(wp.xy*3.);
  if(k==3){float t=ns(op.xy*9.)*.5+ns(op.zy*9.)*.5;al*=.95+.1*t;}
  if(k==6){float g=ns(vec2(op.x*.22+op.z*1.6,op.y*2.))*.7+ns(vec2(op.x*.7,op.z*5.))*.3;al*=.86+.28*g;}
- float nl=dot(N,kd),s=shade(max(nl,0.));
- float wr=k==5?.38:k==3?.16:.06;float df=max(0.,(nl+wr)/(1.+wr));df*=mix(s,1.,k==5?.12:0.);
+ float nl=dot(N,kd),s=shade(lp,max(nl,0.),0.,us.w>.5?4.6:3.4,.0016,us.w>.5?9:14);
+ float wr=k==5?.38:k==3?.16:.06;float df=max(0.,(nl+wr)/(1.+wr));df*=mix(s,1.,k==5?.12:k==1&&us.w>.5?1.:0.);
+ /* daylight from where the sun stands: crisp when it looks in at the windows, soft when it is behind the building */
+ vec3 sun=vec3(0.);if(us.w>.5&&uc.r>.004){float nu=dot(N,ud),d2=max(0.,(nu+wr)/(1.+wr)),s2=shade(lq,max(nu,0.),1.,us.x,.0007,10);
+  bool rm=k==1||k==2||k==6||wp.z<-60.;float pt=rm?patchOf(wp):0.;
+  sun=uc*mix(s2,1.,k==5?.12:0.)*(k==1?us.y+pt*1.5:rm?d2*.3+pt*step(.0,nu)*(.2+d2):d2);if(k==1)df*=.28;}
  vec3 am=mix(gd,sk,N.y*.5+.5);float ao=1.;
  if(k==1||k==2||k==8||k==9)for(int i=0;i<14;i++){vec4 q=sp[i];if(q.w<=0.)continue;vec3 d=q.xyz-wp;float l=length(d);float oc=max(0.,dot(N,d/l))*q.w*q.w/(l*l);ao*=1.-clamp(oc,0.,1.)*.62;}
  if(k==9){float a=clamp((1.-s)*step(.0,nl)*.34+(1.-ao)*.5,0.,.62);o=vec4(vec3(.10,.05,.12)*a,a);return;}
@@ -1046,7 +1078,7 @@ void main(){
  float F=.04+.96*pow(1.-max(dot(V,H),0.),5.);vec3 sc=kc*D*F*.25/max(.25,nv)*max(nl,0.)*s;
  vec3 r=reflect(-V,N);float fr=(.04+.5*pow(1.-nv,4.))*(1.-R)*(1.-R)*1.6;
  vec3 ev=mix(gd,sk*1.5,smoothstep(-.3,.6,r.y));ev+=vec3(1.6)*smoothstep(.72,.9,dot(r,normalize(vec3(-.5,.65,.6))));
- vec3 c=al*(kc*df+am*ao)+sc+ev*fr*ao;
+ vec3 c=al*(kc*df+sun+am*ao)+sc+ev*fr*ao;
  float rim=pow(1.-nv,2.6);c+=rc*rim*smoothstep(-.25,.7,dot(N,rd))*(k==1||k==2?0.:1.)*(al*.6+.12);
  if(k==3)c+=al*pow(1.-nv,2.2)*.22*(sk+kc*.3*s);
  if(k==5)c+=vec3(.30,.07,.03)*al*smoothstep(.45,-.1,abs(nl))*.55*kc.r*.4;
@@ -1194,9 +1226,11 @@ function furnish(m,k,c){
  if(k=='desk')desk(m,c,33,-27,27,14,30);if(k=='front')desk(m,c,16,-25,25,12,26);if(k=='side')desk(m,c,-15,15,42,0,34,1);if(k=='work')desk(m,c,20,-24,24,11,26);
 }
 /* ---- the office, drawn after a real one. v 0: oak shelves, partitions and the windows; v 1: the meeting table before the walnut rooms. Everything beyond the figure stands well back and is kept simple ---- */
-const CE=133;
-function room(m,c,dark,v){
- const D=(a,b)=>HX(dark?b:a),wall=D('#e6e3dc','#57526e'),cream=D('#cbc3b1','#857d9a'),creamT=D('#e9e5da','#b9b2cc'),alu=D('#c3c8ce','#767c98'),frame=D('#4a505b','#2c3148'),blind=D('#a4abb2','#565d7c'),oak=D('#cba577','#94704f'),oak1=D('#bb9263','#7c5b40'),oakD=D('#a67d4d','#57402f'),wal=D('#7d4b2c','#5e3d2c'),walD=D('#6f452c','#452d26'),blk=D('#2e323a','#1a1c26'),ce=D('#e9eae8','#474a63'),ceL=D('#bfc3c5','#33364c'),lit=dark?[1.0,.86,.62]:[1,1,.98],Z=v?-236:-300;
+const CE=133,CK=[[-62,110,-261.6,15],[-76,111,-204.6,15]];
+/* the glass that lets the sun in: left, right, foot, top (below the blind) */
+const WINS=[[-46,18,24,30],[18,82,24,92],[82,146,24,52],[146,210,24,84],[210,274,24,40],[274,330,24,90]];
+function room(m,c,E1,v){
+ const nt=1-E1.day,dark=E1.h<1.5,D=(a,b)=>mix(HX(a),HX(b),nt*.42),wall=D('#e6e3dc','#57526e'),cream=D('#cbc3b1','#857d9a'),creamT=D('#e9e5da','#b9b2cc'),alu=D('#c3c8ce','#767c98'),frame=D('#4a505b','#2c3148'),blind=add(D('#a4abb2','#565d7c'),mix([.10,.12,.14],[.34,.17,.04],E1.warm),E1.in*E1.up+.25*E1.day),oak=D('#cba577','#94704f'),oak1=D('#bb9263','#7c5b40'),oakD=D('#a67d4d','#57402f'),wal=D('#7d4b2c','#5e3d2c'),walD=D('#6f452c','#452d26'),blk=D('#2e323a','#1a1c26'),ce=D('#e9eae8','#474a63'),ceL=D('#bfc3c5','#33364c'),lit=[1,.985-.05*nt,.95-.14*nt],Z=v?-236:-300;
  const E=(a,b,p,q,z,col)=>m.rect([a,p,z],[b,p,z],[b,q,z],[a,q,z],[0,0,1],col,1,4);
  /* carpet, ceiling with its grid, lamps of three tubes, vents and sprinklers */
  const flo=D('#3e6267','#32495f');for(let i=0;i<8;i++){const a=-360+i*90;m.rect([a,0,130],[a+90,0,130],[a+90,0,Z],[a,0,Z],[0,1,0],flo,.9,1)}
@@ -1209,8 +1243,13 @@ function room(m,c,dark,v){
  for(const [x,z] of [[42,Z+70],[-90,Z+136]]){T(x,x+26,z,z+26,ceL,CE-.3);for(let q=0;q<4;q++)T(x+3+q*6,x+5+q*6,z+2,z+24,mul(ceL,.7),CE-.4)}
  for(const x of [-30,36,102])m.cyl([x,CE-3,Z+60],1.6,.6,3,alu,{seg:8});
  /* the city far below */
- const city=(a,b)=>{const zf=Z-50;m.rect([a,-10,zf],[b,-10,zf],[b,CE,zf],[a,CE,zf],[0,0,1],i=>i>1?c.sky:c.sky1,1,4);if(!dark)for(const [x,y,s] of [[-60,104,1.3],[40,116,1]])for(const [p,q,r] of [[-8,0,5],[0,2,7],[8,0,5]])E(x+p*s-r*s,x+p*s+r*s,y+q-r*.5,y+q+r*.5,zf+.4,mix(c.sky,[1,1,1],.6));
-  let i=0;for(let x=a;x<b;i++){const w=13+((i*7)%5)*3,h=62+((i*37)%11)*4.6,f=mix(c.bd,c.sky1,[.12,.42,.25,.5][i%4]);E(x,x+w,-10,h,zf+1+i%3*.3,(j)=>j>1?f:mix(f,c.sky1,.3));for(let y=14;y<h-4;y+=6.5)for(let q=x+2;q<x+w-2;q+=3.6)if(((q*7+y*3+i)|0)%(dark?3:4))E(q,q+1.7,y,y+3.2,zf+2,dark?((q+y|0)%5?[1,.74,.34]:[.7,.85,1]):mix(f,[1,1,1],.45));x+=w+1+i%3*2}};
+ const city=(a,b)=>{const zf=Z-50,s0=HX(E1.sky),s1=HX(E1.sky1),far=mix(s1,[1,1,1],.12*E1.day),sil=mix(HX('#141a38'),mix(HX('#6f9dbd'),HX('#b7826c'),E1.warm*.85),E1.day);
+  for(const [p,q,u,w] of [[-10,60,s1,s1],[60,CE+14,s1,mix(s1,s0,.8)]])m.rect([a-60,p,zf],[b+60,p,zf],[b+60,q,zf],[a-60,q,zf],[0,0,1],i=>i>1?w:u,1,4);
+  /* the sun itself when it stands low before the windows */
+  if(E1.h>-1&&E1.h<9&&Math.abs(E1.rel)<48){const k=610,x=k*Math.tan(E1.rel*RAD),y=69+k*Math.tan(E1.h*RAD)/C(E1.rel*RAD);for(const [q,o] of [[34,.35],[22,.65],[11,1]]){const V0=m.v([x,y,zf+.2+o*.2],[0,0,1],mix(s1,[1,.86,.5],o),1,4),P=Array.from({length:24},(_,i)=>m.v([x+C(i/24*2*PI)*q,y+S(i/24*2*PI)*q,zf+.2+o*.2],[0,0,1],o==1?[1,.86,.5]:mix(s1,[1,.86,.5],o*.4),1,4));for(let i=0;i<24;i++)m.t(V0,P[i],P[(i+1)%24])}}
+  if(E1.day>.6)for(const [x,y,s] of [[-60,104,1.3],[40,116,1]])for(const [p,q,r] of [[-8,0,5],[0,2,7],[8,0,5]])E(x+p*s-r*s,x+p*s+r*s,y+q-r*.5,y+q+r*.5,zf+.8,mix(s0,[1,1,1],.6*E1.day));
+  /* offices light up as it gets dark, fewer stay lit in the small hours */
+  const li=cl((4-E1.h)/8)*(E1.late?.45:1);let i=0;for(let x=a;x<b;i++){const w=13+((i*7)%5)*3,h=62+((i*37)%11)*4.6,f=mix(sil,far,[.12,.42,.25,.5][i%4]);E(x,x+w,-10,h,zf+1+i%3*.3,(j)=>j>1?f:mix(f,s1,.3));for(let y=14;y<h-4;y+=6.5)for(let q=x+2;q<x+w-2;q+=3.6){const k=((q*7.3+y*3.1+i*5.7)%10+10)%10/10;if(k<.78)E(q,q+1.7,y,y+3.2,zf+2,k<.62*li?(k*50%1>.25?[1,.76,.38]:[.74,.88,1]):mix(f,mix([.02,.03,.08],[1,1,1],E1.day),.1+.35*E1.day))}x+=w+1+i%3*2}};
  /* a window bay: dark frame, glass, and a grey roller blind that ends at y */
  const bay=(a,b,y)=>{const z=Z;for(const x of [a,b])slab(m,x-1.8,x+1.8,0,CE,z,z+4,frame);slab(m,a,b,y<20?12:20,24,z,z+3,frame);if(y>70)slab(m,a,b,66,68.5,z,z+3,frame);m.rect([a+1.8,y,z+4.5],[b-1.8,y,z+4.5],[b-1.8,CE,z+4.5],[a+1.8,CE,z+4.5],[0,0,1],(i,p)=>mul(blind,p[1]>=CE?.9:1.06),1,2);slab(m,a+1.8,b-1.8,y-1.8,y,z+4,z+5.4,alu)};
  /* a fabric partition in an aluminium edge */
@@ -1219,7 +1258,7 @@ function room(m,c,dark,v){
  const leafy=(x,y,z,s,n,seed,down)=>{for(let i=0;i<n;i++){const a=i*2.4+seed,l=s*(.7+.4*S(i*3+seed)),d=[C(a),down&&i%2?-.55:.75+.4*S(i*1.7),S(a)*.5+.3],k=add([x,y,z],nor(d),l);m.tube(bez([x,y,z],add([x,y,z],[d[0]*l*.4,l*.6,d[2]*l*.4]),k,4),.32,mul(c.lf,.7),{seg:4});const u=nor(d),sd=nor(crs(u,[0,0,1])),w=s*.2;m.loft([[0,.15],[.3,1],[.65,.8],[1,.05]].map(([t,q])=>[-1,0,1].map(j=>add(add(k,u,(t-.35)*s*.75),sd,j*w*q))),(q,r)=>mix(c.lf,c.lf1,.3+r*.7),.45,0,true)}};
  const binder=(x,y,z,n,w=3.6)=>{for(let i=0;i<n;i++){const h=13+(i*5%3);slab(m,x+i*w,x+i*w+w-.35,y,y+h,z-8,z,i%4==3?D('#4f86d9','#35559a'):D('#2456b8','#1d3c86'),.5);E(x+i*w+.8,x+i*w+w-1.2,y+h*.45,y+h*.8,z+.06,D('#e8edf5','#8f9bbd'))}};
  if(!v){
-  city(-120,330);[[-110,-46,74],[-46,18,30],[18,82,92],[82,146,52],[146,210,84],[210,274,40],[274,330,90]].forEach(a=>bay(...a));
+  city(-120,330);WINS.forEach(a=>bay(a[0],a[1],a[3]));slab(m,-84,-46,0,CE,-280,-262,wall,1,2,.9);slab(m,-84,-46,0,4,-262,-261,frame,.5);
   /* the long oak shelf wall on the left: open squares above, cupboards with white knobs below, cups on top */
   const X=-82,B=-100,n=6,z0=-30,w=45.5,ys=[45,68,91,114];
   m.rect([B-1,114,10],[B-1,114,Z],[B-1,CE,Z],[B-1,CE,10],[1,0,0],wall,1,2);
@@ -1256,7 +1295,7 @@ function room(m,c,dark,v){
   const pan=(a,b,z)=>{const n=Math.max(1,Math.round((b-a)/40)),w=(b-a)/n;for(let i=0;i<n;i++)for(let j=0;j<3;j++){const q=.93+.12*((i*3+j*5)%4)/3;m.rect([a+i*w+.4,j*44+.8,z],[a+(i+1)*w-.4,j*44+.8,z],[a+(i+1)*w-.4,j*44+44,z],[a+i*w+.4,j*44+44,z],[0,0,1],mul(wal,q),.55,6)}m.rect([a,0,z-.5],[b,0,z-.5],[b,CE,z-.5],[a,CE,z-.5],[0,0,1],blk,1,0)};
   const glass=(a,b,z)=>{for(const x of [a,b])slab(m,x-1.8,x+1.8,0,CE,z-2,z+1.4,blk,.5);for(const y of [0,44,92,CE-3])slab(m,a,b,y,y+2.6,z-2,z+1.2,blk,.5);const f0=D('#dfe6e6','#8f93b4'),f1=D('#c4cfd1','#6d7196');
    m.rect([a+1.8,2.6,z],[b-1.8,2.6,z],[b-1.8,44,z],[a+1.8,44,z],[0,0,1],i=>i>1?f0:f1,.5);m.rect([a+1.8,46.6,z],[b-1.8,46.6,z],[b-1.8,92,z],[a+1.8,92,z],[0,0,1],i=>i>1?D('#eaf0ef','#a4a7c6'):f0,.5);
-   E(a+1.8,b-1.8,94.6,CE-3,z,i=>i>1?D('#b9c2c4','#4a4e6b'):D('#8f9a9e','#33374f'));for(let q=0;q<2;q++)for(let j=0;j<3;j++)E(a+10+q*(b-a)*.42+j*5,a+13+q*(b-a)*.42+j*5,112+q*6,115+q*6,z+.1,dark?[.9,.72,.45]:[1,1,1])};
+   E(a+1.8,b-1.8,94.6,CE-3,z,i=>i>1?D('#b9c2c4','#4a4e6b'):D('#8f9a9e','#33374f'));for(let q=0;q<2;q++)for(let j=0;j<3;j++)E(a+10+q*(b-a)*.42+j*5,a+13+q*(b-a)*.42+j*5,112+q*6,115+q*6,z+.1,lit)};
   /* side wall of the room, running back */
   const deep=(x,z,z1,s)=>{for(let i=0;i<3;i++)for(let j=0;j<3;j++){const a=z+(z1-z)*i/3,b=z+(z1-z)*(i+1)/3;m.rect([x,j*44+.8,a-.4],[x,j*44+.8,b+.4],[x,j*44+44,b+.4],[x,j*44+44,a-.4],[s,0,0],mul(walD,1+.1*((i+j)%2)),.6,6)}};
   const zb=Z+30;m.rect([-360,0,Z],[360,0,Z],[360,CE,Z],[-360,CE,Z],[0,0,1],(i,p)=>mul(wall,p[1]?1:.85),1,2);
@@ -1277,9 +1316,12 @@ function room(m,c,dark,v){
   seat(m,[-66,0,-150],.45,1,6,1);seat(m,[-100,0,-128],.8,1,6,1);seat(m,[-134,0,-104],1.05,1,6,1);seat(m,[-196,0,-150],.3,1,6,1);
  }
 }
-function clockHands(m,c){const o=[106,112,-239.4],n=new Date(),h=(n.getHours()%12+n.getMinutes()/60)*30*RAD,k=n.getMinutes()*6*RAD,disc=(r,z,col)=>{const v=m.v([o[0],o[1],o[2]+z],[0,0,1],col,.5,0),p=Array.from({length:32},(_,j)=>m.v([o[0]+C(j/32*2*PI)*r,o[1]+S(j/32*2*PI)*r,o[2]+z],[0,0,1],col,.5,0));for(let j=0;j<32;j++)m.t(v,p[j],p[(j+1)%32])};disc(12,.4,INK1);disc(10.8,.8,[.94,.94,.92]);for(let j=0;j<12;j++)m.ball([o[0]+S(j*PI/6)*9.2,o[1]+C(j*PI/6)*9.2,o[2]+1],j%3?.35:.65,INK,{a:6,b:4});
- m.tube([add(o,[0,0,1.4]),add(o,[S(h)*5.4,C(h)*5.4,1.4])],[.7,.2],INK,{seg:6,up:[0,0,1]});m.tube([add(o,[0,0,1.8]),add(o,[S(k)*8.2,C(k)*8.2,1.8])],[.45,.2],RED,{seg:6,up:[0,0,1]})}
+/* the wall clock: a face in each corner of the office, hands set every second */
+function clockFace(m,v){const [a,b,z,q]=CK[v],o=[a,b,z],k=q/12,disc=(r,h,col)=>{const V0=m.v([a,b,z+h],[0,0,1],col,.5,0),p=Array.from({length:32},(_,j)=>m.v([a+C(j/32*2*PI)*r,b+S(j/32*2*PI)*r,z+h],[0,0,1],col,.5,0));for(let j=0;j<32;j++)m.t(V0,p[j],p[(j+1)%32])};disc(q,.4,INK1);disc(q*.89,.8,[.94,.94,.92]);for(let j=0;j<12;j++)m.ball([a+S(j*PI/6)*9.1*k,b+C(j*PI/6)*9.1*k,z+1],(j%3?.42:.8)*k,INK,{a:6,b:4})}
+function clockHands(m,v,n,sec){const [a,b,z,q]=CK[v],k=q/12,s=sec?n.getSeconds():0,mi=n.getMinutes()+s/60,h=(n.getHours()%12+mi/60)*30*RAD,g=mi*6*RAD,e=s*6*RAD,hand=(w,l,bk,r,col,d)=>m.tube([[a-S(w)*bk*k,b-C(w)*bk*k,z+d],[a+S(w)*l*k,b+C(w)*l*k,z+d]],[r*k,.2],col,{seg:6,up:[0,0,1]});
+ hand(h,5.3,1,.75,INK,1.4);hand(g,8,1,.5,INK,1.8);if(sec)hand(e,8.8,2,.22,RED,2.2);m.ball([a,b,z+2.3],.9*k,RED,{a:8,b:4})}
 
+const WINF=new Float32Array(WINS.flat());
 /* ---- the studio: one hidden canvas photographs every figure on the page ---- */
 function make(){
  const cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:!window.H3SOFT});
@@ -1288,7 +1330,7 @@ function make(){
  if(!window.H3SOFT){const x=gl.getExtension('WEBGL_debug_renderer_info'),n=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):'';if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n))return null}
  const prog=(v,f)=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}return {p,u}};
  const A=prog(VS,FS),G=prog(GV,GF),B=prog(BV,BF);
- const SZ=1024,st=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,st);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SZ,SZ);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ const SZ=1024,st=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,st);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SZ*2,SZ);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,st,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const up=(m,o,dyn)=>{if(!o)o={a:gl.createVertexArray(),v:gl.createBuffer(),i:gl.createBuffer()};gl.bindVertexArray(o.a);gl.bindBuffer(gl.ARRAY_BUFFER,o.v);gl.bufferData(gl.ARRAY_BUFFER,m.a.subarray(0,m.n*W),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i.subarray(0,m.k),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
   let q=0;for(const [l,n] of [[0,3],[1,3],[2,3],[3,2]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,W*4,q*4);q+=n}gl.bindVertexArray(null);o.k=m.k;return o};
@@ -1298,10 +1340,16 @@ function make(){
  function theme(){
   const cs=getComputedStyle(document.documentElement),dark=cs.colorScheme.includes('dark'),key=dark?'d':'l';if(TH[key])return th=TH[key];
   const c={};for(const n of NAMES){const v=cs.getPropertyValue('--'+n).trim();c[n]=lin(/^#/.test(v)?v:'#888888')}
-  const t={dark,c,head:{},prop:{},rooms:[]};const cl2=new Mesh(4000);clockHands(cl2,c);t.clock=up(cl2);t.min=new Date().getMinutes();
+  const t={dark,c,head:{},prop:{},rooms:[]};
   const f=new Mesh(8);f.rect([-150,0,120],[150,0,120],[150,0,-76],[-150,0,-76],[0,1,0],[0,0,0],1,9);t.catcher=up(f);
-  t.view=v=>{if(!t.rooms[v]){const m=new Mesh(20000);room(m,c,dark,v);t.rooms[v]=up(m)}return t.rooms[v]};return th=TH[key]=t;
+/* the room is painted again only when the light outside has changed enough to see */
+  t.view=(v,E)=>{const q=[Math.round((E.h>25?25:E.h<-19?-19:E.h)*(E.h<12?2:.5)),Math.round(E.in*E.up*4),E.h<9&&E.h>-1?Math.round(E.rel):0,E.late].join();let o=t.rooms[v];if(!o||o.q!=q){const m=new Mesh(20000);room(m,c,E,v);clockFace(m,v);o=t.rooms[v]=up(m,o);o.q=q}return o};return th=TH[key]=t;
  }
+ let EV=null,EM=0,hands=null,hq='';
+ /* the light of this minute */
+ const nowE=()=>{const d=new Date(),k=Math.floor(d/6e4);if(k!=EM){EM=k;const h=d.getHours();EV=dayOf(d);EV.late=h>=23||h<5;EV.sunny=EV.up>.004;
+  /* once the sun is down the lamps overhead take over the shadow */
+  EV.ld=EV.sunny?EV.dir:nor([-.10,1,.16]);EV.lamp=sm(-.5,-3,EV.h);EV.L=mm(ortho(-96,96,-80,80,20,900),look(add([0,42,-6],EV.ld,240),[0,42,-6]))}return EV};
  const body=new Mesh(9000),dyn=[null,null];const arrow=new Mesh(3000);let arB=null,bill=null;
  const KD=nor([-.52,.80,.62]),RDL=nor([-.62,.28,-.72]);
  const LV=mm(ortho(-92,92,-74,74,20,330),look(add([0,38,-14],KD,180),[0,38,-14]));
@@ -1310,23 +1358,26 @@ function make(){
   const t=theme(),W2=s.mini?s.box[2]:0;if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,h)}
   const ca=C(s.a),sa=S(s.a),ox=(s.cx||0)*sa/SC,M=new Float32Array([ca,0,-sa,0,0,1,0,0,sa,0,ca,0,ox,0,0,1]);
   const g=body.clear();const sph=dress(g,s,t,s.who=='w');const bo=dyn[0]=up(g,dyn[0],true);
-  const pk=s.prop||'',vw=pk=='chair'?1:0,rm=s.mini?null:t.view(vw);if(pk&&!t.prop[pk]){const m=new Mesh(6000);furnish(m,pk,t.c);t.prop[pk]=up(m)}const po=t.prop[pk];
-  if(!s.mini&&t.min!=new Date().getMinutes()){t.min=new Date().getMinutes();const c2=new Mesh(4000);clockHands(c2,t.c);up(c2,t.clock)}
+  const pk=s.prop||'',vw=pk=='chair'?1:0,E0=nowE(),rm=s.mini?null:t.view(vw,E0),sunny=E0.sunny;if(pk&&!t.prop[pk]){const m=new Mesh(6000);furnish(m,pk,t.c);t.prop[pk]=up(m)}const po=t.prop[pk];
+  if(!s.mini){const d=new Date(),q=vw+'.'+(RM?Math.floor(d/6e4):Math.floor(d/1e3));if(q!=hq){hq=q;const m=new Mesh(400);clockHands(m,vw,d,!RM);hands=up(m,hands,true)}}
   /* shadows */
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(G.p);gl.uniformMatrix4fv(G.u.L,false,LV);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);
-  gl.uniformMatrix4fv(G.u.M,false,M);go(bo);go(po);gl.disable(gl.POLYGON_OFFSET_FILL);
+  gl.uniformMatrix4fv(G.u.M,false,M);go(bo);go(po);if(!s.mini){gl.viewport(SZ,0,SZ,SZ);gl.uniformMatrix4fv(G.u.L,false,E0.L);go(bo);go(po)}gl.disable(gl.POLYGON_OFFSET_FILL);
   /* picture */
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,cv.height-h,w,h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,cv.height-h,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   let VP,E;const T9=(s.mini?9:4)*RAD;
   if(s.mini){const [x0,y0,bw,bh]=s.box,f=q=>(q-100)/SC,c0=[0,0,0];E=[0,S(T9)*300,C(T9)*300];VP=mm(ortho(f(x0),f(x0+bw),(GY-y0-bh)/SC,(GY-y0)/SC,10,600),look(E,c0))}
   else{const ar=w/h,vh=Math.min(200,400/ar)/SC*(s.zoom||1),fy=26*RAD,D=vh/2/Math.tan(fy/2),cy=vh/2-(200-GY)/SC;E=[0,cy+S(T9)*D,C(T9)*D];const f=1/Math.tan(fy/2),n=30,F=1200;VP=mm(new Float32Array([f/ar,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]),look(E,[0,cy,0]))}
   gl.useProgram(A.p);const u=A.u;gl.uniformMatrix4fv(u.VP,false,VP);gl.uniformMatrix4fv(u.L,false,LV);gl.uniform3fv(u.cam,E);gl.uniform3fv(u.kd,KD);gl.uniform3fv(u.rd,RDL);
-  const n=t.dark&&!s.mini;gl.uniform3fv(u.kc,n?[1.25,1.02,.98]:[1.95,1.78,1.55]);gl.uniform3fv(u.sk,n?[.42,.40,.66]:[.66,.70,.80]);gl.uniform3fv(u.gd,n?[.22,.16,.24]:[.44,.36,.30]);gl.uniform3fv(u.rc,n?[.55,.62,1.15]:[.95,1.0,1.1]);
-  gl.uniform4fv(u.hz,s.mini?[0,0,0,0]:n?[.13,.12,.24,.22]:[.72,.76,.78,.2]);gl.uniform1f(u.texel,1/SZ);gl.uniform1i(u.sh,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,st);
+  /* lamps, daylight and sun: the small pictures keep their studio light */
+  if(s.mini){gl.uniform3fv(u.kc,[1.95,1.78,1.55]);gl.uniform3fv(u.sk,[.66,.70,.80]);gl.uniform3fv(u.gd,[.44,.36,.30]);gl.uniform3fv(u.rc,[.95,1.0,1.1])}
+  else{const d=E0.day,wm=E0.warm*E0.up,f=(a,b)=>mix(a,b,d);gl.uniform3fv(u.kc,f([1.38,1.2,.98],[1.18,1.09,.98]));gl.uniform3fv(u.sk,mix(f([.40,.38,.44],[.62,.67,.78]),[.70,.52,.48],wm*.35));gl.uniform3fv(u.gd,f([.29,.24,.23],[.42,.36,.31]));gl.uniform3fv(u.rc,mix(f([.5,.55,.9],[.95,1.0,1.1]),[1.5,.85,.4],wm*.7))}
+  const sc=sunny?mul(mix([1.5,1.4,1.24],[2.0,1.02,.46],E0.warm),E0.up*(.7+.3*E0.in)):mul([1.3,1.13,.92],E0.lamp);gl.uniform3fv(u.ud,E0.ld);gl.uniform3fv(u.uc,s.mini?[0,0,0]:sc);gl.uniformMatrix4fv(u.L2,false,E0.L);gl.uniform4f(u.us,sunny?3+6*(1-E0.in):17,(sunny?1.3*Math.min(1,Math.max(.7,E0.dir[1]*1.5)):1.05),vw||!sunny?0:E0.in,s.mini?0:1);gl.uniform4fv(u.win,WINF);
+  gl.uniform4fv(u.hz,s.mini?[0,0,0,0]:[...mix([.16,.15,.2],mix([.72,.76,.78],lin(E0.sky1),.4),E0.day),.2]);gl.uniform1f(u.texel,1/SZ);gl.uniform1i(u.sh,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,st);
   const Q=new Float32Array(56);sph.slice(0,14).forEach((q,i)=>{Q[i*4]=q[0]*ca+q[2]*sa+ox;Q[i*4+1]=q[1];Q[i*4+2]=-q[0]*sa+q[2]*ca;Q[i*4+3]=q[3]});gl.uniform4fv(u.sp,Q);
   gl.uniformMatrix4fv(u.M,false,ID);
-  if(s.mini){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);go(t.catcher);gl.depthMask(true);gl.disable(gl.BLEND)}else{go(rm);if(!vw)go(t.clock)}
-  if(s.halo){const c=add(s.P.sp(.5),[0,4,0]),r=30+14*(s.P.o.bel||0),col=mul(t.c.ac,1);gl.useProgram(B.p);gl.uniformMatrix4fv(B.u.VP,false,VP);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const m=new Mesh(16);for(const [q,z] of [[r*1.25,0],[r,1]])m.rect([c[0]*ca-q,c[1]-q,-16],[c[0]*ca+q,c[1]-q,-16],[c[0]*ca+q,c[1]+q,-16],[c[0]*ca-q,c[1]+q,-16],[0,0,1],i=>[[-1,1,1,-1][i],[-1,-1,1,1][i],z],0,0);bill=up(m,bill,true);gl.uniform4f(B.u.col,1,.98,.9,t.dark?.16:.42);go(bill);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(A.p)}
+  if(s.mini){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);go(t.catcher);gl.depthMask(true);gl.disable(gl.BLEND)}else{go(rm);go(hands)}
+  if(s.halo){const c=add(s.P.sp(.5),[0,4,0]),r=30+14*(s.P.o.bel||0),col=mul(t.c.ac,1);gl.useProgram(B.p);gl.uniformMatrix4fv(B.u.VP,false,VP);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const m=new Mesh(16);for(const [q,z] of [[r*1.25,0],[r,1]])m.rect([c[0]*ca-q,c[1]-q,-16],[c[0]*ca+q,c[1]-q,-16],[c[0]*ca+q,c[1]+q,-16],[c[0]*ca-q,c[1]+q,-16],[0,0,1],i=>[[-1,1,1,-1][i],[-1,-1,1,1][i],z],0,0);bill=up(m,bill,true);gl.uniform4f(B.u.col,1,.98,.9,E0.day>.5?.42:.24);go(bill);gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(A.p)}
   gl.uniformMatrix4fv(u.M,false,M);go(po);go(bo);
   if(s.arrows&&s.arrows.length){gl.clear(gl.DEPTH_BUFFER_BIT);arrow.clear();for(const q of s.arrows)arrowOf(arrow,q,t.c);arB=up(arrow,arB,true);if(arrow.k)go(arB)}
   gl.disable(gl.SCISSOR_TEST);
@@ -1383,7 +1434,7 @@ class Fig{
   if(this.count){const r=Math.floor(el/L);const N=typeof mv.reps=='number'?mv.reps:2;if(r!=this.rep){this.rep=r;this.o.onRep&&this.o.onRep(Math.min(r,N),N)}if(r>=N){this.count=false;this.o.onDone&&this.o.onDone()}}
   const [i,pose]=poseAt(mv,el%L);
   if(i!=this.ph){this.ph=i;this.o.onPhase&&this.o.onPhase(i)}
-  const hl=this.o.hl&&this.o.hl(),bl=!RM&&now%4100<130?1:0,key=[i,pose.f.toFixed(3),this.a.toFixed(3),bl,hl].join()+(G3?[g3size(this),getComputedStyle(document.documentElement).colorScheme,new Date().getMinutes()]:'');
+  const hl=this.o.hl&&this.o.hl(),bl=!RM&&now%4100<130?1:0,key=[i,pose.f.toFixed(3),this.a.toFixed(3),bl,hl].join()+(G3?[g3size(this),getComputedStyle(document.documentElement).colorScheme,Math.floor(Date.now()/(RM?6e4:1e3))]:'');
   if(key==this.key||G3&&this.key&&now-this.at<20)return;this.key=key;this.at=now;
   if(G3)try{return g3fig(this,mv,pose,i,bl,hl)}catch(e){g3n=9;g3off()}
   this.g.innerHTML=draw(mv,pose,this.a,{ph:i,bl,hl:this.o.hl&&this.o.hl()});
@@ -1997,7 +2048,7 @@ $('maY').onclick=()=>{askShut();mSet(true)};$('maN').onclick=askShut;
 askD.addEventListener('click',e=>{if(e.target==askD)askShut()});
 function ask(){if(MU.on||st.run||document.querySelector('dialog[open]'))return;if(askD.showModal)askD.showModal();else askD.setAttribute('open','');$('maY').focus()}
 /* browsers may keep an old copy of the page for some minutes: compare with the version on the server and load the new one once */
-const VER='af53d680f0',vq=new URLSearchParams(location.search).get('v');
+const VER='e0df202237',vq=new URLSearchParams(location.search).get('v');
 async function fresh(){
  if(!/^http/.test(location.protocol)||!window.AbortController)return false;
  const c=new AbortController(),k=setTimeout(()=>c.abort(),1500);
