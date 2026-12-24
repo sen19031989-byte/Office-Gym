@@ -690,7 +690,7 @@ bal:{n:'Đứng một chân',d:'Mỗi chân 20 giây',sets:1,reps:'2 bên',rest:
  ph:[['Co chân trái',1.5,'A','B','Mắt nhìn một điểm cố định'],['Giữ',20,'B','B','Siết bụng, hông thẳng'],['Hạ',1.5,'B','A',''],['Co chân phải',1.5,'A','C','Đổi chân'],['Giữ',20,'C','C','Đứng sát bàn để vịn khi cần'],['Hạ',1.5,'C','A','']],
  mus:{p:['hipl'],s:['sh','ft'],h:['torso']},mn:['Mông nhỡ, hông','Bắp chân, cổ chân','Bụng'],
  how:['Đứng sát bàn, một tay vịn nhẹ.','Co một chân lên, giữ thăng bằng, mắt nhìn một điểm.','Giữ 20 giây rồi đổi chân.'],ez:'Vịn chắc cả hai tay.',hd:'Buông tay, dang ngang (vẫn đứng sát bàn).'},
-eye:{n:'Nghỉ mắt 20-20-20',d:'20 giây',sets:1,reps:1,rest:'—',who:'m',view:-62,prop:'work',cx:-8,gaze:1,c:'Rời màn hình, nhìn thật xa',
+eye:{n:'Nghỉ mắt 20-20-20',vn:'Nghỉ mắt theo nhịp 20 giây',d:'20 giây',sets:1,reps:1,rest:'—',who:'m',view:-62,prop:'work',cx:-8,gaze:1,c:'Rời màn hình, nhìn thật xa',
  P:{A:{t:8,thL:82,thR:82,kL:84,kR:84,hf:14,aL:['w',-7,43.4,25,-1,-.5,-.4,[.2,-.1,1]],aR:['w',7,43.4,25,1,-.5,-.4,[-.2,-.1,1]]},B:{t:0,lk:1,thL:82,thR:82,kL:84,kR:84,hf:-10,hy:8,aL:['l',5.5,-22,12,1,-.4,-.6,[-.3,-.3,1]],aR:['l',5.5,-22,12,1,-.4,-.6,[-.3,-.3,1]]}},
  ph:[['Nhìn ra xa',2,'A','B','Vật cách khoảng 6 mét'],['Giữ, chớp chậm',16,'B','B','Chớp mắt chậm vài lần'],['Nhìn lại gần',2,'B','A','']],
  mus:{p:[],s:[],h:[]},mn:['Cơ điều tiết mắt (thả lỏng)','Cơ mí mắt','Cổ, vai thả lỏng'],
@@ -784,7 +784,7 @@ function showMove(k,scroll){
  if(scroll)$('detail').scrollIntoView({behavior:RM?'auto':'smooth'});
 }
 $('views').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;dFig.auto=v=='auto';if(v!='auto')dFig.a=+v*RAD;[...$('views').children].forEach(c=>c.setAttribute('aria-pressed',c==b))};
-$('watch').onclick=()=>{audio();dFig.watch();const m=M[curK];say(m.n+'. '+m.how.join(' '),false,[curK]);$('repC').textContent='Rep 0/'+(typeof m.reps=='number'?m.reps:2)};
+$('watch').onclick=()=>{audio();dFig.watch();const m=M[curK];say((m.vn||m.n)+'. '+m.how.join(' '),false,[curK]);$('repC').textContent='Rep 0/'+(typeof m.reps=='number'?m.reps:2)};
 $('redo').onclick=()=>{dFig.set(curK);dFig.a=(M[curK].view||0)*RAD;$('repC').textContent=typeof M[curK].reps=='number'?'Rep 0/'+M[curK].reps:''};
 $('lib').innerHTML=KEYS.map(k=>'<button class="tile" data-k="'+k+'">'+thumb(k)+'<b>'+M[k].n+'</b><span>'+M[k].d+'</span></button>').join('');
 $('lib').onclick=e=>{const t=e.target.closest('.tile');if(t)showMove(t.dataset.k,true)};
@@ -876,7 +876,7 @@ async function awake(on){document.body.classList.toggle('run',on);try{if(on&&!WL
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.run)awake(true)});
 function sayMove(first){
  const s=R[st.r].s[st.i],m=M[s[0]],n=(s[0]=='walk'||s[0]=='stroll')?s[1]+' giây':m.d;
- say((first?'Bắt đầu nào. ':'Tiếp theo. ')+m.n+(/\d$/.test(m.n)?'. ':', ')+n+'. '+m.how.slice(0,s[1]>=40?4:2).join(' '),false,[first?'start':'next',s[0]]);
+ say((first?'Bắt đầu nào. ':'Tiếp theo. ')+(m.vn||m.n+(/\d$/.test(m.n)?'. ':', ')+n)+'. '+m.how.slice(0,s[1]>=40?4:2).join(' '),false,[first?'start':'next',s[0]]);
 }
 function playR(id){
  stop();const r=R.findIndex(x=>x.id==id);if(r<0)return;
