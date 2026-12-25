@@ -2365,6 +2365,8 @@ if(WV)$('unZ').hidden=false;
 const MK='gym-am',MU={on:false,v:60,t:'que'},MLEN={"sao": 87.272727, "tap-3": 60.0, "vao": 53.333333, "gian": 60.952381, "tap-2": 64.0, "tap-1": 68.571429, "soi": 78.688525, "que-em": 58.181818, "cafe": 75.0, "rung-em": 64.0, "lofi-em": 56.470588, "lofi": 66.976744, "piano-em": 60.952381, "cafe-em": 45.714286, "bien": 71.111111, "hung-em": 54.857143, "hung": 66.206897, "bien-em": 50.526316, "rung": 62.608696, "soi-em": 45.714286, "piano": 80.0, "que": 76.8},MLEV={vao:.8,gian:.95};
 /* a theme: its tune to move to, its words, and its calm tune; the last three are the first tunes of the page */
 const TUNES=[['que','Quê hương','Đàn tranh, sáo trúc, giai điệu năm cung'],['cafe','Cà phê sáng','Bossa nova, guitar gỗ, tiếng gõ nhẹ'],['piano','Piano êm đềm','Piano, đàn dây, nhẹ và ấm'],['bien','Biển mùa hè','Trống thép, nhịp đảo nhiệt đới'],['soi','Sôi động','Disco, bass và kèn, nhịp nhanh nhất'],['hung','Hứng khởi','Dàn nhạc, kèn cor và đàn dây hùng tráng'],['lofi','Lo-fi thư giãn','Piano điện, trống mềm, chậm rãi'],['rung','Rừng và suối','Đàn hạc, sáo, tiếng nước và chim'],['tap-1','Tươi sáng','Đàn guitar và mộc cầm, nhịp vừa'],['tap-2','Rộn ràng','Điện tử, nhịp đều, dễ bước theo'],['tap-3','Thư thả','Êm hơn, chậm hơn một chút']];
+/* what plays on entering; the flute tune sao.mp3 is kept beside it */
+const VAO='lofi';
 const calm=old=>/^tap/.test(MU.t)?old:MU.t+'-em',isCalm=n=>/-em$|^vao$|^sao$|^gian$/.test(n);
 const MHEAD={'tap-1':8.57,'tap-2':8,'tap-3':10,que:19.2,cafe:15,piano:20,bien:17.78,soi:15.74,hung:16.55,lofi:0,rung:10.43}; /* where the full tune comes in, for trying one out */
 const SLOW=['roll','neck','chest','back','hip','bal','eye','breath','twist','side','cross','wrist','hamst'];
@@ -2382,7 +2384,7 @@ function mInit(){
 }
 function mWake(){try{if(ac&&ac.state!='running'&&ac.state!='closed'){const p=ac.resume();p&&p.catch&&p.catch(()=>{})}}catch(e){}}
 function mLoad(n){
- if(!mBuf[n])mBuf[n]=fetch('nhac/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>{const p=ac.decodeAudioData(a,ok,no);p&&p.catch&&p.catch(no)})).then(b=>{for(const k in mBuf)if(![n,MU.t,'sao',calm('gian')].includes(k))delete mBuf[k];return b}).catch(e=>{delete mBuf[n];throw e});
+ if(!mBuf[n])mBuf[n]=fetch('nhac/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>{const p=ac.decodeAudioData(a,ok,no);p&&p.catch&&p.catch(no)})).then(b=>{for(const k in mBuf)if(![n,MU.t,VAO,calm('gian')].includes(k))delete mBuf[k];return b}).catch(e=>{delete mBuf[n];throw e});
  return mBuf[n];
 }
 /* one pass of the loop starts exactly where the last one's bar ends, and its ringing tail overlaps, so there is no seam */
@@ -2397,7 +2399,7 @@ function mPlay(n,b){
  const d=deck={n,b,g,L:MLEN[n],t0:ac.currentTime+.05-(mPos[n]||0),src:[],k:1,off:false};mPass(d,0);mPass(d,1);glide(g.gain,MLEV[n]||(isCalm(n)?.9:1),isCalm(n)?(was?2.4:3):1.4);
 }
 /* fetch the next likely tune ahead of time, so pressing the start button changes the music at once; not on a data-saving connection */
-let mPre=null;function mAhead(){const c=navigator.connection;if(!MU.on||(c&&c.saveData)||!deck||(ac.state!='running'))return;const x=isCalm(deck.n)?MU.t:calm('gian');if(!mBuf[x])mLoad(x).catch(()=>{})}
+let mPre=null;function mAhead(){const c=navigator.connection;if(!MU.on||(c&&c.saveData)||!deck||(ac.state!='running'))return;const x=isCalm(deck.n)||deck.n==VAO&&!st.run?MU.t:calm('gian');if(!mBuf[x])mLoad(x).catch(()=>{})}
 const onPlayer=()=>location.hash=='#tap-luyen';
 function mNeed(){
  if(!MU.on)return null;
@@ -2405,7 +2407,7 @@ function mNeed(){
  if(st.run)return SLOW.includes(R[st.r].s[st.i][0])?calm('gian'):MU.t;
  if(document.hidden)return null;
  if(!st.fin&&onPlayer()&&(st.i>0||st.left<R[st.r].s[0][1]))return null; /* paused */
- return 'sao';
+ return VAO;
 }
 function mSync(){
  const n=mNeed();if(n===mWant)return;if(n&&mBad>Date.now())return;
@@ -2446,7 +2448,7 @@ $('maY').onclick=()=>{askShut();mSet(true)};$('maN').onclick=askShut;
 askD.addEventListener('click',e=>{if(e.target==askD)askShut()});
 function ask(){if(MU.on||st.run||document.querySelector('dialog[open]'))return;if(askD.showModal)askD.showModal();else askD.setAttribute('open','');$('maY').focus()}
 /* browsers may keep an old copy of the page for some minutes: compare with the version on the server and load the new one once */
-const VER='7c86bd6db5',vq=new URLSearchParams(location.search).get('v');
+const VER='6dc74be8ae',vq=new URLSearchParams(location.search).get('v');
 async function fresh(){
  if(!/^http/.test(location.protocol)||!window.AbortController)return false;
  const c=new AbortController(),k=setTimeout(()=>c.abort(),1500);
