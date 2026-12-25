@@ -444,7 +444,7 @@ html[lang=ru] nav.tabs a{font-size:11px;letter-spacing:-.2px}
 .stage{border-radius:0;max-height:none;background:linear-gradient(#a9dcf5,#e8f6fb 55%,#9fd07e 55.2%)}
 .toi .stage{background:linear-gradient(#0f2145,#27497a 55%,#24503c 55.2%)}.vp .stage{background:linear-gradient(#edeeec,#c3c9cd 60%,#467076 60.2%)}
 .stage>svg{inset:var(--st,0px) var(--sr,0px) var(--sb,0px) var(--sl,0px);width:auto;height:auto;width:calc(100% - var(--sl,0px) - var(--sr,0px));height:calc(100% - var(--st,0px) - var(--sb,0px))}
-.cho .stage>svg,.cho [data-m],.g3 [data-m]{opacity:0}
+.cho .stage>svg{opacity:0}.cho g[data-m],.g3 g[data-m]{animation:hinhcho .15s .7s both}@keyframes hinhcho{from{opacity:0}to{opacity:1}}
 .hero,.play{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;position:relative}
 .hero{width:100vw;margin-left:calc(-1*var(--pl));margin-top:calc(-14px - var(--hd));min-height:var(--hh)}
 .hero>.stage,.play>.frm{grid-area:1/1;align-self:start;width:100%;height:var(--hh);aspect-ratio:auto}.play>.frm{border-radius:0;background:none;overflow:hidden;position:relative}.frm .stage{aspect-ratio:auto}
@@ -1923,8 +1923,8 @@ const g3key=(mv,ps)=>{const k=Object.keys(M).find(k=>M[k].P==mv.P&&M[k].who==mv.
 const g3img=k=>'<image x="-20" y="0" width="240" height="210" preserveAspectRatio="none" href="'+MC[k]+'"/>';
 /* small pictures: the drawing, or its photograph in today's clothes once taken; while one is on its way the older one stays */
 function mini(mv,ps,a){const k0=g3key(mv,ps),k=k0&&k0+'.'+doNow();if(MC[k])return g3img(k);if(k&&!MQ.some(q=>q[0]==k)){MQ.push([k,mv,ps,a,doNow()]);G3&&setTimeout(minis,30)}const o=k0+(doNow()=='o'?'.s':'.o');return '<g data-m="'+k+'">'+(MC[o]?g3img(o):draw(mv,ps,a,{mini:1}))+'</g>'}
-function minis(){if(!G3||!MQ.length||minis.on)return;minis.on=1;setTimeout(()=>{minis.on=0;if(!G3||!MQ.length)return;const q=MQ[0],[k,mv,ps,a,fit]=q;if(!MC[k])try{const w=360,h=315,P=build(ps.A,ps.B,ps.f,ps.ex,mv.who=='w'),b=Object.assign([1e9,-1e9,0],{p:[]});reachP(b,P,mv,a);const mk=k.split('.')[0],X0=(b[0]+b[1])/2,Y0=b[2]/2-1,far=Math.max(...b.p.map(q=>Math.hypot(q[0]-X0,q[1]-Y0)+q[2])),u=1.5*Math.min(94/far,1.95);P.tail=[.1,.1];
-  G3.shoot({P,who:mv.who,fit,mood:moodOf(mk,P,0),scene:'',prop:mv.prop,cx:mv.cx,a,ink:1.5,out:canh()=='park',cam:{vh:h/u,cy:Y0-7.5/u,ox:X0,T:4}},w,h);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(G3.cv,0,0,w,h,0,0,w,h);MC[k]=c.toDataURL('image/webp',.88)}catch(e){MQ.shift();return}
+function minis(){if(!G3||!MQ.length||minis.on)return;minis.on=1;setTimeout(()=>{minis.on=0;if(!G3||!MQ.length)return;const vi=MQ.findIndex(q=>[...document.querySelectorAll('[data-m="'+q[0]+'"]')].some(g=>g.getClientRects().length));if(vi>0)MQ.unshift(MQ.splice(vi,1)[0]);const q=MQ[0],[k,mv,ps,a,fit]=q;if(!MC[k])try{const w=360,h=315,P=build(ps.A,ps.B,ps.f,ps.ex,mv.who=='w'),b=Object.assign([1e9,-1e9,0],{p:[]});reachP(b,P,mv,a);const mk=k.split('.')[0],X0=(b[0]+b[1])/2,Y0=b[2]/2-1,far=Math.max(...b.p.map(q=>Math.hypot(q[0]-X0,q[1]-Y0)+q[2])),u=1.5*Math.min(94/far,1.95);P.tail=[.1,.1];
+  G3.shoot({P,who:mv.who,fit,mood:moodOf(mk,P,0),scene:'',prop:mv.prop,cx:mv.cx,a,ink:1.5,out:canh()=='park',cam:{vh:h/u,cy:Y0-7.5/u,ox:X0,T:4}},w,h);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(G3.cv,0,0,w,h,0,0,w,h);MC[k]=c.toDataURL('image/webp',.88)}catch(e){MQ.shift();document.querySelectorAll('[data-m="'+k+'"]').forEach(g=>g.removeAttribute('data-m'));minis();return}
  MQ.shift();for(const t in TC)delete TC[t];document.querySelectorAll('[data-m="'+k+'"]').forEach(g=>{g.innerHTML=g3img(k);g.removeAttribute('data-m')});minis()},16)}
 function g3on(){
  if(G3||g3n>4||!g3q)return;g3n++;try{G3=H3.make()}catch(e){G3=null;g3n=9;window.H3ERR=e}
@@ -2818,7 +2818,7 @@ $('maY').onclick=()=>{askShut();mSet(true)};$('maN').onclick=askShut;
 askD.addEventListener('click',e=>{if(e.target==askD)askShut()});
 function ask(){if(MU.on||st.run||document.querySelector('dialog[open]'))return;if(askD.showModal)askD.showModal();else askD.setAttribute('open','');$('maY').focus()}
 /* browsers may keep an old copy of the page for some minutes: compare with the version on the server and load the new one once */
-const VER='21654a32e8',vq=new URLSearchParams(location.search).get('v');
+const VER='5b3526186f',vq=new URLSearchParams(location.search).get('v');
 async function fresh(){
  if(!/^http/.test(location.protocol)||!window.AbortController)return false;
  const c=new AbortController(),k=setTimeout(()=>c.abort(),1500);
