@@ -2348,7 +2348,7 @@ function setTicks(keys,on){if(mode=='loading')return false;for(const k of keys){
 $('ck').addEventListener('change',e=>{const k=e.target.dataset.k;if(k)setTicks([k],e.target.checked)});
 $('ck').addEventListener('click',e=>{
  const p=e.target.closest('[data-play]');if(p){playR(p.dataset.play);return}
- const g=e.target.closest('[data-gd]');if(g){openG(g.dataset.gd);return}
+ const g=e.target.closest('[data-gd]');if(g){openL();return}
  const b=e.target.closest('[data-s]');if(!b)return;const s=SL[+b.dataset.s],all=s.items.every(it=>ticks[it.k]);setTicks(s.items.map(it=>it.k),!all)});
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function pickSlot(test){const n=nowMin()+15;const c=SL.filter(test);if(!c.length)return null;const open=c.filter(s=>!s.items.every(it=>ticks[it.k]));const pool=open.length?open:c;const past=pool.filter(s=>s.min<=n);return past.length?past[past.length-1]:pool[0]}
@@ -2910,7 +2910,7 @@ $('maY').onclick=()=>{askShut();mSet(true)};$('maN').onclick=askShut;
 askD.addEventListener('click',e=>{if(e.target==askD)askShut()});
 function ask(){if(MU.on||st.run||document.querySelector('dialog[open]'))return;if(askD.showModal)askD.showModal();else askD.setAttribute('open','');$('maY').focus()}
 /* browsers may keep an old copy of the page for some minutes: compare with the version on the server and load the new one once */
-const VER='0fc928a9de',vq=new URLSearchParams(location.search).get('v');
+const VER='be4b4833b7',vq=new URLSearchParams(location.search).get('v');
 async function fresh(){
  if(!/^http/.test(location.protocol)||!window.AbortController)return false;
  const c=new AbortController(),k=setTimeout(()=>c.abort(),1500);
