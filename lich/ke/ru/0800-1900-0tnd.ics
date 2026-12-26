@@ -1,0 +1,316 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gym Cong So//Nhac gio tap//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Офисный спортзал
+X-WR-TIMEZONE:Asia/Ho_Chi_Minh
+BEGIN:VTIMEZONE
+TZID:Asia/Ho_Chi_Minh
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0700
+TZOFFSETTO:+0700
+TZNAME:+07
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gym-cong-so-0850@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T085000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T085500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: время зарядки
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: время зарядки
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-0950@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T105000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T105500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: время зарядки
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: время зарядки
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-1450@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T135000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T135500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: время зарядки
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: время зарядки
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-1550@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T162000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T162500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: время зарядки
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: время зарядки
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-1650@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T185000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T185500
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: время зарядки
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: время зарядки
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0630@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T070000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T070500
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0800@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T091500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T092000
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0930@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T113000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T113500
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1100@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T140500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T141000
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1230@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T155500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T160000
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1400@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T181500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T182000
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1530@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T203000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T203500
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: выпить стакан воды
+DESCRIPTION:Выпейте стакан не спеша. Количеств
+ о смотрите на странице: https://sen19031989-byte.github
+ .io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: выпить стакан во
+ ды
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-0600@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T060000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T062000
+RRULE:FREQ=DAILY
+SUMMARY:Офисный спортзал: Быстрая ходьба
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: Быстрая ходьба
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-1200@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T120000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T121000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: Быстрая ходьба
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: Быстрая ходьба
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-1730@gym-cong-so
+DTSTAMP:20261224T000002Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T193000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T195000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+SUMMARY:Офисный спортзал: Быстрая ходьба
+DESCRIPTION:Откройте страницу и нажмите «Нача
+ ть»: https://sen19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Офисный спортзал: Быстрая ходьба
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

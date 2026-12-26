@@ -1,0 +1,150 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gym Cong So//Nhac gio tap//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Office Gym
+X-WR-TIMEZONE:Asia/Ho_Chi_Minh
+BEGIN:VTIMEZONE
+TZID:Asia/Ho_Chi_Minh
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0700
+TZOFFSETTO:+0700
+TZNAME:+07
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0630@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T070000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T070500
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0800@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T091500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T092000
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-0930@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T113000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T113500
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1100@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T140500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T141000
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1230@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T155500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T160000
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1400@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T181500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T182000
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gym-cong-so-nuoc-1530@gym-cong-so
+DTSTAMP:20261224T000001Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261224T203000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261224T203500
+RRULE:FREQ=DAILY
+SUMMARY:Office Gym: drink a glass of water
+DESCRIPTION:Drink one glass slowly. See the amount on the page: https://sen
+ 19031989-byte.github.io/Office-Gym/
+URL:https://sen19031989-byte.github.io/Office-Gym/
+TRANSP:TRANSPARENT
+X-MICROSOFT-CDO-BUSYSTATUS:FREE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Office Gym: drink a glass of water
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
